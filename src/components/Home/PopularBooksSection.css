@@ -58,12 +58,7 @@
   .popular-list[data-hovered-card="1"] > :nth-child(3) { --card-x: 0%; --card-y: 20px; }
   .popular-list[data-hovered-card="2"] > :first-child { --card-x: 0%; --card-y: -14px; }
   .popular-list[data-hovered-card="2"] > :nth-child(2) { --card-x: -34%; --card-y: 24px; }
-  .popular-list > .popular-book-row[data-featured="true"] {
-    --card-x: 0%;
-    --card-y: -6px;
-    --card-tilt: 0deg;
-    z-index: 2;
-  }
+  .popular-list > .popular-book-row[data-featured="true"] { z-index: 2; }
   .popular-list:has(:focus-visible) > .popular-book-row {
     --card-x: 0%;
     --card-y: 0px;
