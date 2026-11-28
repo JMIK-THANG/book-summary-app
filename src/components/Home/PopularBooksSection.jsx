@@ -40,7 +40,7 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
           onPointerMove={(event) => {
             if (event.pointerType === "touch") return;
             const card = event.target.closest("[data-card-index]");
-            setHoveredIndex(card ? Number(card.dataset.cardIndex) : null);
+            if (card) setHoveredIndex(Number(card.dataset.cardIndex));
           }}
           onPointerLeave={() => setHoveredIndex(null)}
         >
