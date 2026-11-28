@@ -2,8 +2,6 @@
 .popular-section .popular-heading { margin-bottom: clamp(12px, 3vw, 30px); }
 
 .popular-list {
-  --card-motion-duration: 740ms;
-  --card-motion-easing: cubic-bezier(.42, 0, .24, 1);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   isolation: isolate;
@@ -25,7 +23,7 @@
   color: var(--home-ink);
   text-decoration: none;
   transform: rotate(var(--card-tilt));
-  transition: transform 520ms cubic-bezier(.22,.61,.36,1);
+  transition: transform 0.5s ease-in-out;
 }
 .popular-book-row:nth-child(3n + 2) { --card-tilt: 5deg; background: #ead9e9; }
 .popular-book-row:nth-child(3n) { --card-tilt: -4deg; background: #dbe7ed; }
@@ -53,7 +51,6 @@
   .popular-list > :nth-child(3) { --card-x: -34%; --card-y: -10px; --card-tilt: 7deg; }
   .popular-book-row {
     transform: translate(var(--card-x, 0%), var(--card-y, 0px)) rotate(var(--card-tilt));
-    transition: transform var(--card-motion-duration) var(--card-motion-easing);
   }
   .popular-list[data-hovered-card="0"] > :nth-child(2) { --card-x: 34%; --card-y: -14px; --card-tilt: -6deg; }
   .popular-list[data-hovered-card="0"] > :nth-child(3) { --card-x: 0%; --card-y: 20px; }
@@ -61,8 +58,17 @@
   .popular-list[data-hovered-card="1"] > :nth-child(3) { --card-x: 0%; --card-y: 20px; }
   .popular-list[data-hovered-card="2"] > :first-child { --card-x: 0%; --card-y: -14px; }
   .popular-list[data-hovered-card="2"] > :nth-child(2) { --card-x: -34%; --card-y: 24px; }
-  .popular-list > .popular-book-row[data-featured="true"] { transform: translate(0%, -6px) rotate(0deg); z-index: 2; }
-  .popular-list:has(:focus-visible) > .popular-book-row { transform: translate(0%, 0px) rotate(0deg); }
+  .popular-list > .popular-book-row[data-featured="true"] {
+    --card-x: 0%;
+    --card-y: -6px;
+    --card-tilt: 0deg;
+    z-index: 2;
+  }
+  .popular-list:has(:focus-visible) > .popular-book-row {
+    --card-x: 0%;
+    --card-y: 0px;
+    --card-tilt: 0deg;
+  }
 }
 
 @media (max-width: 850px) {
@@ -84,16 +90,9 @@
     min-height: 19rem;
     scroll-snap-align: start;
     transform: rotate(var(--card-tilt)) scale(.96);
-    transition: transform var(--card-motion-duration) var(--card-motion-easing);
   }
   .popular-book-row:nth-child(even) { --card-tilt: -2deg; }
   .popular-book-row[data-in-view="true"] { transform: rotate(0) scale(1); }
-}
-
-@supports (transition-timing-function: linear(0, 1)) {
-  .popular-list {
-    --card-motion-easing: linear(0, .02 9%, .1 18%, .28 30%, .56 44%, .8 58%, .94 71%, .99 84%, 1);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
