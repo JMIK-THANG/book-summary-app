@@ -38,9 +38,12 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
           data-hovered-card={hoveredIndex ?? undefined}
           onScroll={updateActiveCard}
           onPointerMove={(event) => {
-            if (event.pointerType === "touch") return;
+            if (event.pointerType === "touch" || hoveredIndex !== null) return;
             const card = event.target.closest("[data-card-index]");
-            if (card) setHoveredIndex(Number(card.dataset.cardIndex));
+            if (card) {
+              const index = Number(card.dataset.cardIndex);
+              setHoveredIndex((current) => current ?? index);
+            }
           }}
           onPointerLeave={() => setHoveredIndex(null)}
         >
