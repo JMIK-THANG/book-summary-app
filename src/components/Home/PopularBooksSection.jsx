@@ -1,38 +1,9 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./PopularBooksSection.css"; 
 export const PopularBooksSection = ({ mostViewedBooks }) => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isSpread, setIsSpread] = useState(false);
-  const pendingMotion = useRef(null);
-  const runningMotion = useRef([]);
-
-  const setCardSpread = (list, spread) => {
-    if (spread === isSpread) return;
-    if (window.matchMedia("(min-width: 851px) and (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
-      pendingMotion.current = Array.from(list.children, (card) => ({
-        card,
-        from: getComputedStyle(card).transform,
-      }));
-    }
-    setIsSpread(spread);
-  };
-
-  useLayoutEffect(() => {
-    if (!pendingMotion.current) return;
-    runningMotion.current.forEach((animation) => animation.cancel());
-    runningMotion.current = pendingMotion.current.map(({ card, from }) =>
-      card.animate(
-        [{ transform: from }, { transform: getComputedStyle(card).transform }],
-        { duration: 700, easing: "cubic-bezier(.4,0,.2,1)" },
-      ),
-    );
-    pendingMotion.current = null;
-  }, [isSpread]);
-
-  useLayoutEffect(() => () => {
-    runningMotion.current.forEach((animation) => animation.cancel());
-  }, []);
+  const [hoveredIndex, setHoveredIndex] = useState(null);
 
   const updateActiveCard = (event) => {
     const list = event.currentTarget;
@@ -64,20 +35,22 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
 
         <div
           className="popular-list"
-          data-spread={isSpread}
+          data-hovered-card={hoveredIndex ?? undefined}
           onScroll={updateActiveCard}
           onPointerMove={(event) => {
-            if (event.pointerType !== "touch" && event.target.closest(".popular-book-row")) {
-              setCardSpread(event.currentTarget, true);
-            }
+            if (event.pointerType === "touch") return;
+            const card = event.target.closest("[data-card-index]");
+            if (card) setHoveredIndex(Number(card.dataset.cardIndex));
           }}
-          onPointerLeave={(event) => setCardSpread(event.currentTarget, false)}
+          onPointerLeave={() => setHoveredIndex(null)}
         >
           {mostViewedBooks.map((book, index) => (
             <Link
               to={`/library/${book.id}`}
               key={book.id}
               className="popular-book-row"
+              data-card-index={index}
+              data-featured={hoveredIndex === index}
               data-in-view={activeIndex === index}
             >
               <div className="popular-row-information">
