@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 import "./PopularBooksSection.css";
@@ -15,18 +15,13 @@ const supportingStacks = [
   [22, -24, 0],
 ];
 
-// Elastic-out with amplitude 1 and period 0.75, matching the reference timing.
-function elasticOut(progress) {
-  if (progress === 0 || progress === 1) return progress;
-  return 1 - 2 ** (-10 * progress) * Math.cos((2 * Math.PI * progress) / 0.75);
-}
-
-const elasticTransition = { type: "tween", duration: 0.85, ease: elasticOut };
+const cardTransition = { type: "tween", duration: 0.72, ease: [0.42, 0, 0.28, 1] };
 const instant = { duration: 0 };
 
 export const PopularBooksSection = ({ mostViewedBooks }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [candidateIndex, setCandidateIndex] = useState(null);
   const [pointerInRow, setPointerInRow] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState(null);
   const reducedMotion = useReducedMotion();
@@ -38,6 +33,14 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
     ? supportingStacks[foregroundIndex]
     : null;
 
+  useEffect(() => {
+    if (candidateIndex === null || candidateIndex === hoveredIndex) return;
+    // Let the opening pose read before selecting a card under a stationary pointer.
+    const delay = hoveredIndex === null ? 720 : 180;
+    const timer = window.setTimeout(() => setHoveredIndex(candidateIndex), delay);
+    return () => window.clearTimeout(timer);
+  }, [candidateIndex, hoveredIndex]);
+
   const trackPointer = (event) => {
     if (event.pointerType === "touch") return;
     setPointerInRow(true);
@@ -47,11 +50,12 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
       return event.clientX >= left && event.clientX < right
         && event.clientY >= top && event.clientY < bottom;
     });
-    setHoveredIndex(index === -1 ? null : index);
+    setCandidateIndex(index === -1 ? null : index);
   };
 
   const resetPointer = () => {
     setPointerInRow(false);
+    setCandidateIndex(null);
     setHoveredIndex(null);
   };
 
@@ -119,7 +123,7 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
                   className="popular-card-face"
                   initial={false}
                   animate={pose}
-                  transition={reducedMotion && !previewMotion ? instant : elasticTransition}
+                  transition={reducedMotion && !previewMotion ? instant : cardTransition}
                 >
                   <div className="popular-row-information">
                     <h3>{book.title}</h3>
