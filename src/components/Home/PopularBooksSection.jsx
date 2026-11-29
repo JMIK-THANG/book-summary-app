@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import "./PopularBooksSection.css"; 
 export const PopularBooksSection = ({ mostViewedBooks }) => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [hoveredIndex, setHoveredIndex] = useState(null);
 
   const updateActiveCard = (event) => {
     const list = event.currentTarget;
@@ -33,33 +32,23 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
           <h2 id="most-read-title">Most Read</h2>
         </div>
 
-        <div
-          className="popular-list"
-          data-hovered-card={hoveredIndex ?? undefined}
-          onScroll={updateActiveCard}
-          onPointerMove={(event) => {
-            if (event.pointerType === "touch") return;
-            const card = event.target.closest("[data-card-index]");
-            if (card) setHoveredIndex(Number(card.dataset.cardIndex));
-          }}
-          onPointerLeave={() => setHoveredIndex(null)}
-        >
+        <div className="popular-list" onScroll={updateActiveCard}>
           {mostViewedBooks.map((book, index) => (
             <Link
               to={`/library/${book.id}`}
               key={book.id}
               className="popular-book-row"
-              data-card-index={index}
-              data-featured={hoveredIndex === index}
               data-in-view={activeIndex === index}
             >
-              <div className="popular-row-information">
-                <h3>{book.title}</h3>
-                {book.summary && <p className="popular-excerpt">{book.summary}</p>}
+              <div className="popular-card-face">
+                <div className="popular-row-information">
+                  <h3>{book.title}</h3>
+                  {book.summary && <p className="popular-excerpt">{book.summary}</p>}
+                </div>
+                {book.author && (
+                  <p className="popular-author">By {String(book.author).replace(/^by\s+/i, "")}</p>
+                )}
               </div>
-              {book.author && (
-                <p className="popular-author">By {String(book.author).replace(/^by\s+/i, "")}</p>
-              )}
             </Link>
           ))}
         </div>
