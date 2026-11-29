@@ -78,33 +78,21 @@ function CategoryCarousel() {
   );
 }
 
-export const HeroSection = ({ counts = {}, books = [], navigation }) => {
-  const subjectCount = new Set(
-    books.map((book) => String(book.category ?? "").trim().toLowerCase()).filter(Boolean),
-  ).size;
-
+export const HeroSection = ({ navigation }) => {
   return (
-    <>
-      <div className="home-masthead">
-        <picture className="hero-artwork" aria-hidden="true">
-          <img src={heroArtwork} alt="" width="1536" height="1024" fetchPriority="high" />
-        </picture>
-        {navigation}
-        <section className="hero" aria-labelledby="home-hero-title">
+    <div className="home-masthead">
+      <picture className="hero-artwork" aria-hidden="true">
+        <img src={heroArtwork} alt="" width="1536" height="1024" fetchPriority="high" />
+      </picture>
+      {navigation}
+      <section className="hero" aria-labelledby="home-hero-title">
         <div className="hero-content">
           <h1 id="home-hero-title">Explore Book Summaries</h1>
           <p>Discover meaningful ideas, expand your knowledge and grow — one book at a time.</p>
 
           <CategoryCarousel />
         </div>
-        </section>
-      </div>
-
-      <section className="home-stats" aria-label="1989 library statistics">
-        <p><strong>{counts.totalBooks || books.length || 0}</strong><span>book summaries</span></p>
-        <p><strong>{counts.totalUsers || 0}</strong><span>registered readers</span></p>
-        <p><strong>{subjectCount}</strong><span>subjects to explore</span></p>
       </section>
-    </>
+    </div>
   );
 };

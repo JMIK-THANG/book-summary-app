@@ -5,15 +5,11 @@ import { PopularBooksSection } from "../../components/Home/PopularBooksSection";
 import { useHome } from "../../hooks/useHome";
 import "./Home.css";
 
-const Home = ({ counts = {}, books = [], navigation }) => {
+const Home = ({ books = [], navigation }) => {
   const { latestBooks, mostViewedBooks } = useHome(books);
   return (
     <main className="home">
-      <HeroSection
-        counts={counts}
-        navigation={navigation}
-        books={books}
-      />
+      <HeroSection navigation={navigation} />
       <LatestBooksSection latestBooks={latestBooks} />
       <PopularBooksSection mostViewedBooks={mostViewedBooks} />
       <FinalCTA />

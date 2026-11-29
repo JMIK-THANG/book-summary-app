@@ -23,7 +23,6 @@ function App() {
   // Custome hooks import
   const {
     books,
-    counts,
     backendUrl,
     addBook,
     editBook,
@@ -73,7 +72,7 @@ function App() {
       )}
       <ScrollToTop />
       <Routes>
-        <Route path="/" element={<Home counts={counts} books={books} navigation={navigation} />} />
+        <Route path="/" element={<Home books={books} navigation={navigation} />} />
         <Route path="/about" element={<About />} />
         <Route
           path="/library"
