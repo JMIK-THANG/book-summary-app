@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 export const useHome = (books = []) => {
   const latestBooks = useMemo(() => {
-    return books.slice(0, 4);
+    return books.slice(0, 6);
   }, [books]);
 
   const mostViewedBooks = useMemo(() => {
