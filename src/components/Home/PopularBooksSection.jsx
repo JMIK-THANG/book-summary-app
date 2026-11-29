@@ -3,12 +3,21 @@ import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 import "./PopularBooksSection.css";
 
-const cardPoses = [
-  { spread: -3, stack: { x: "36%", y: 4, rotate: -6 } },
-  { spread: 1, stack: { x: "0%", y: 16, rotate: 3 } },
-  { spread: 4, stack: { x: "-36%", y: -5, rotate: 8 } },
+const restingAngles = [-3, 1, 4];
+// Offsets keep the two supporting cards together while leaving the active card readable.
+const stackedPositions = [
+  [0, 24, -22],
+  [150, -52, -8],
+  [22, -24, 0],
 ];
-const spring = { type: "spring", stiffness: 95, damping: 19, mass: 1 };
+
+// Elastic-out with amplitude 1 and period 0.75, matching the reference timing.
+function elasticOut(progress) {
+  if (progress === 0 || progress === 1) return progress;
+  return 1 - 2 ** (-10 * progress) * Math.cos((2 * Math.PI * progress) / 0.75);
+}
+
+const elasticTransition = { type: "tween", duration: 0.85, ease: elasticOut };
 const instant = { duration: 0 };
 
 export const PopularBooksSection = ({ mostViewedBooks }) => {
@@ -66,10 +75,16 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
         >
           {mostViewedBooks.map((book, index) => {
             const foreground = index === foregroundIndex;
-            const { spread, stack } = cardPoses[index];
-            const pose = foregroundIndex === null
-              ? { x: "0%", y: 0, rotate: spread }
-              : { ...stack, ...(foreground && { y: -14, rotate: 0 }) };
+            const offsets = mostViewedBooks.length === 3 && foregroundIndex !== null
+              ? stackedPositions[foregroundIndex]
+              : null;
+            const supporting = offsets && !foreground;
+            const pose = {
+              x: `${offsets?.[index] ?? 0}%`,
+              y: foreground ? -4 : supporting ? (index % 2 ? 9 : -6) : 0,
+              rotate: foreground ? 0 : supporting ? restingAngles[index] * 1.4 : restingAngles[index],
+              scale: foreground ? 1.025 : 1,
+            };
 
             return (
               <Link
@@ -85,8 +100,8 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
                 <motion.div
                   className="popular-card-face"
                   initial={false}
-                  animate={pose}
-                  transition={reducedMotion ? instant : spring}
+                  animate={reducedMotion ? { x: "0%", y: 0, rotate: 0, scale: 1 } : pose}
+                  transition={reducedMotion ? instant : elasticTransition}
                 >
                   <div className="popular-row-information">
                     <h3>{book.title}</h3>

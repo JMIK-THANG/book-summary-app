@@ -46,8 +46,9 @@
 
 @media (min-width: 851px) {
   .popular-list { gap: clamp(24px, 3vw, 40px); }
-  /* The visible faces move while the link positions stay fixed. */
-  .popular-card-face { pointer-events: none; }
+  /* The parent tracks hover. Clicks follow each visible face. */
+  .popular-book-row { pointer-events: none; }
+  .popular-card-face { pointer-events: auto; }
   .popular-book-row[data-foreground="true"] { z-index: 1; }
   .popular-book-row:focus-visible { z-index: 2; }
 }
