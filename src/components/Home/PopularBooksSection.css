@@ -46,29 +46,10 @@
 
 @media (min-width: 851px) {
   .popular-list { gap: clamp(24px, 3vw, 40px); }
-  .popular-card-face {
-    pointer-events: none;
-    transform: translateY(var(--card-rise, 0px)) rotate(var(--card-angle, 0deg));
-    transition: transform 500ms cubic-bezier(.22,.61,.36,1);
-  }
-  .popular-book-row:nth-child(2) { --card-rise: 8px; }
-  .popular-book-row:focus-visible { --card-rise: -14px; }
-}
-
-@media (min-width: 851px) and (any-hover: hover) and (any-pointer: fine) {
-  .popular-list:has(> .popular-book-row:hover) > .popular-book-row:not(:hover) {
-    --card-rise: 9px;
-    --card-angle: 1deg;
-  }
-  .popular-list:has(> .popular-book-row:hover) > .popular-book-row:first-child:not(:hover),
-  .popular-list:has(> .popular-book-row:first-child:hover) > .popular-book-row:nth-child(2) {
-    --card-rise: -5px;
-    --card-angle: -1deg;
-  }
-  .popular-list > .popular-book-row:hover {
-    --card-rise: -15px;
-    --card-angle: 0deg;
-  }
+  /* The visible faces move while the link positions stay fixed. */
+  .popular-card-face { pointer-events: none; }
+  .popular-book-row[data-foreground="true"] { z-index: 1; }
+  .popular-book-row:focus-visible { z-index: 2; }
 }
 
 @media (max-width: 850px) {
@@ -84,6 +65,7 @@
     scrollbar-width: none;
   }
   .popular-list::-webkit-scrollbar { display: none; }
+  .popular-card-face { transform: none !important; }
   .popular-book-row {
     --card-tilt: 2deg;
     flex: 0 0 min(82%, 28rem);
