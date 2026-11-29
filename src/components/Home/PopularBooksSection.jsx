@@ -3,9 +3,13 @@ import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 import "./PopularBooksSection.css";
 
-const restingAngles = [-3, 1, 4];
-// Offsets keep the two supporting cards together while leaving the active card readable.
-const stackedPositions = [
+const spreadAngles = [-3, 1, 4];
+const restingStack = [
+  { x: "33%", y: 12, rotate: -6 },
+  { x: "0%", y: 0, rotate: 0 },
+  { x: "-33%", y: 8, rotate: 8 },
+];
+const supportingStacks = [
   [0, 24, -22],
   [150, -52, -8],
   [22, -24, 0],
@@ -23,15 +27,32 @@ const instant = { duration: 0 };
 export const PopularBooksSection = ({ mostViewedBooks }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [pointerInRow, setPointerInRow] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState(null);
   const reducedMotion = useReducedMotion();
+  const previewMotion = new URLSearchParams(window.location.search).get("motion") === "on";
   const foregroundIndex = hoveredIndex ?? focusedIndex;
+  const hasThreeCards = mostViewedBooks?.length === 3;
+  const isStacked = hasThreeCards && foregroundIndex === null && !pointerInRow;
+  const hoverStack = hasThreeCards && foregroundIndex !== null
+    ? supportingStacks[foregroundIndex]
+    : null;
 
   const trackPointer = (event) => {
     if (event.pointerType === "touch") return;
-    const { left, width } = event.currentTarget.getBoundingClientRect();
-    const column = Math.floor(((event.clientX - left) / width) * mostViewedBooks.length);
-    setHoveredIndex(Math.max(0, Math.min(column, mostViewedBooks.length - 1)));
+    setPointerInRow(true);
+    // Read the stationary links, which keep their bounds as each card face moves.
+    const index = Array.from(event.currentTarget.children).findIndex((slot) => {
+      const { left, right, top, bottom } = slot.getBoundingClientRect();
+      return event.clientX >= left && event.clientX < right
+        && event.clientY >= top && event.clientY < bottom;
+    });
+    setHoveredIndex(index === -1 ? null : index);
+  };
+
+  const resetPointer = () => {
+    setPointerInRow(false);
+    setHoveredIndex(null);
   };
 
   const updateActiveCard = (event) => {
@@ -67,24 +88,21 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
           onScroll={updateActiveCard}
           onPointerEnter={trackPointer}
           onPointerMove={trackPointer}
-          onPointerLeave={() => setHoveredIndex(null)}
-          onPointerCancel={() => setHoveredIndex(null)}
+          onPointerLeave={resetPointer}
+          onPointerCancel={resetPointer}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) setFocusedIndex(null);
           }}
         >
           {mostViewedBooks.map((book, index) => {
-            const foreground = index === foregroundIndex;
-            const offsets = mostViewedBooks.length === 3 && foregroundIndex !== null
-              ? stackedPositions[foregroundIndex]
-              : null;
-            const supporting = offsets && !foreground;
-            const pose = {
-              x: `${offsets?.[index] ?? 0}%`,
-              y: foreground ? -4 : supporting ? (index % 2 ? 9 : -6) : 0,
-              rotate: foreground ? 0 : supporting ? restingAngles[index] * 1.4 : restingAngles[index],
-              scale: foreground ? 1.025 : 1,
-            };
+            const foreground = index === (isStacked ? 1 : foregroundIndex);
+            const pose = isStacked
+              ? restingStack[index]
+              : {
+                x: `${hoverStack?.[index] ?? 0}%`,
+                y: foreground ? -4 : hoverStack ? (index % 2 ? 9 : -6) : 0,
+                rotate: foreground ? 0 : spreadAngles[index],
+              };
 
             return (
               <Link
@@ -100,8 +118,8 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
                 <motion.div
                   className="popular-card-face"
                   initial={false}
-                  animate={reducedMotion ? { x: "0%", y: 0, rotate: 0, scale: 1 } : pose}
-                  transition={reducedMotion ? instant : elasticTransition}
+                  animate={pose}
+                  transition={reducedMotion && !previewMotion ? instant : elasticTransition}
                 >
                   <div className="popular-row-information">
                     <h3>{book.title}</h3>
