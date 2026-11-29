@@ -1,47 +1,59 @@
+import { ArrowRight, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
+import { categories } from "../../data/categories";
+import "./LatestBooksSection.css";
 
-import "./LatestBooksSection.css"; 
+function getExcerpt(summary) {
+  const text = String(summary ?? "")
+    .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+    .replace(/\*\*|__/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (text.length <= 180) return text;
+  const preview = text.slice(0, 180);
+  return (preview.replace(/\s+\S*$/, "") || preview) + "…";
+}
 
 export const LatestBooksSection = ({ latestBooks }) => {
-  if (!latestBooks || latestBooks.length === 0) {
-    return null;
-  }
+  if (!latestBooks?.length) return null;
+
   return (
-    <section className="latest-books-section">
+    <section className="latest-books-section" aria-labelledby="latest-books-title">
       <div className="section-container">
         <div className="section-heading-row">
-          <div>
-            <p className="section-label">NEW TO THE LIBRARY</p>
-            <h2>Freshly summarized</h2>
-            <p>New books, distilled with care and ready when you are.</p>
-          </div>
-
-          <Link to="/library" className="text-link">
-            View all books
-            <span aria-hidden="true">→</span>
+          <h2 id="latest-books-title">Freshly summarized</h2>
+          <Link to="/library" className="primary-button">
+            View all books <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
 
         <div className="latest-books-grid">
-          {latestBooks.map((book) => (
-            <Link
-              to={`/library/${book.id}`}
-              key={book.id}
-              className="latest-book-card"
-            >
-              <div className="latest-book-cover">
-                <img src={book.image} alt={`Cover of ${book.title}`} />
-                <span className="latest-book-badge">New</span>
-              </div>
+          {latestBooks.map((book) => {
+            const category = String(book.category ?? "").trim();
+            const categoryName = categories.find(({ value }) => value === category.toLowerCase())?.name ?? category;
+            const excerpt = getExcerpt(book.summary);
+            const titleId = "latest-book-title-" + book.id;
 
-              <div className="latest-book-information">
-                <h3>{book.title}</h3>
-                <p>By {String(book.author || "Unknown author").replace(/^by\s+/i, "")}</p>
-
-                <span className="latest-book-read">Read summary →</span>
-              </div>
-            </Link>
-          ))}
+            return (
+              <Link
+                to={"/library/" + book.id}
+                key={book.id}
+                className="latest-book-card"
+                aria-labelledby={titleId}
+              >
+                <div className="latest-book-cover" aria-hidden="true">
+                  {book.image ? <img src={book.image} alt="" loading="lazy" /> : <BookOpen size={38} />}
+                </div>
+                <div className="latest-book-information">
+                  {categoryName && <span className="latest-book-category">{categoryName}</span>}
+                  <h3 id={titleId}>{book.title}</h3>
+                  {book.author && <p className="latest-book-author">By {String(book.author).replace(/^by\s+/i, "")}</p>}
+                  {excerpt && <p className="latest-book-excerpt">{excerpt}</p>}
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

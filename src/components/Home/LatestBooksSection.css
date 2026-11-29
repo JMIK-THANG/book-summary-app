@@ -1,15 +1,116 @@
-.latest-books-section { padding: clamp(88px, 10vw, 144px) 0; background: var(--home-white); }
-.latest-books-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 44px); }
-.latest-book-card { min-width: 0; color: var(--home-ink); text-decoration: none; }
-.latest-book-cover { position: relative; overflow: hidden; aspect-ratio: 2 / 3; background: var(--home-peach); }
-.latest-book-cover img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 260ms ease; }
-.latest-book-card:hover .latest-book-cover img { transform: scale(1.025); }
-.latest-book-badge { position: absolute; top: 14px; left: 14px; padding: 7px 11px; color: var(--home-white); background: var(--home-terracotta); border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.latest-book-information { padding-top: 20px; }
-.latest-book-information h3 { margin: 0; font-size: clamp(1.2rem, 1.7vw, 1.65rem); font-weight: 750; line-height: 1.16; letter-spacing: -0.03em; }
-.latest-book-information p { margin: 9px 0 0; color: var(--home-muted); font-size: 0.92rem; line-height: 1.5; }
-.latest-book-read { display: inline-block; margin-top: 18px; color: var(--home-terracotta); font-size: 0.88rem; font-weight: 700; }
-@media (max-width: 920px) { .latest-books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; } }
-@media (max-width: 520px) { .latest-books-section { padding: 72px 0; } .latest-books-grid { gap: 32px 16px; } .latest-book-information { padding-top: 14px; } .latest-book-information h3 { font-size: 1.08rem; } .latest-book-read { margin-top: 12px; font-size: 0.8rem; } }
-@media (prefers-reduced-motion: reduce) { .latest-book-cover img { transition: none; } }
+.latest-books-section {
+  padding: clamp(52px, 7vw, 96px) 0;
+  background: #faf6ef;
+}
 
+.latest-books-section h2 { font-family: Georgia, "Times New Roman", serif; }
+.latest-books-section h2 { letter-spacing: -0.04em; }
+
+.latest-books-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 22px);
+}
+
+.latest-book-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(8px, 0.9vw, 13px);
+  border-radius: 22px;
+  color: #fff9f4;
+  background: #813d31;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.latest-book-card:nth-child(4n + 2) { color: var(--home-ink); background: #e7c889; }
+.latest-book-card:nth-child(4n + 3) { background: #34586b; }
+.latest-book-card:nth-child(4n) { color: var(--home-ink); background: #ddc8bc; }
+
+.latest-book-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+  color: inherit;
+  background: rgb(255 255 255 / 18%);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.latest-book-cover img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 260ms ease;
+}
+
+.latest-book-information { padding: 10px 3px 5px; }
+.latest-book-category {
+  display: inline-block;
+  margin-bottom: 7px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--home-ink);
+  background: #fff4e7;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.latest-book-information h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+.latest-book-author {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+}
+
+.latest-book-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .latest-book-card:hover .latest-book-cover img { transform: scale(1.025); }
+}
+
+@media (max-width: 920px) {
+  .latest-books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .latest-books-grid {
+    display: flex;
+    gap: 14px;
+    margin-inline: -16px;
+    padding: 6px 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+
+  .latest-books-grid::-webkit-scrollbar { display: none; }
+
+  .latest-book-card {
+    flex: 0 0 74%;
+    padding: 9px;
+    scroll-snap-align: start;
+  }
+}
