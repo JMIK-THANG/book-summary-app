@@ -105,6 +105,11 @@
 }
 
 @media (max-width: 520px) {
+  .latest-books-section .section-heading-row { gap: 14px; margin-bottom: 26px; }
+  .latest-books-section .section-heading-row h2 {
+    font-size: clamp(2rem, 9.25vw, 3rem);
+  }
+
   .latest-books-grid {
     display: flex;
     gap: 14px;
@@ -120,8 +125,11 @@
   .latest-books-grid::-webkit-scrollbar { display: none; }
 
   .latest-book-card {
-    flex: 0 0 74%;
+    flex: 0 0 60%;
     padding: 9px;
     scroll-snap-align: start;
   }
+
+  .latest-book-information h3 { font-size: clamp(1.25rem, 5vw, 1.5rem); }
+  .latest-book-excerpt { font-size: 0.94rem; }
 }

@@ -69,8 +69,12 @@
   .hero { min-height: 610px; border-radius: 0 0 36px 36px; }
   .hero-artwork img { object-position: 45% bottom; }
   .hero-content { width: min(100% - 32px, 1120px); padding: 64px 0 108px; }
-  .hero h1 { font-size: clamp(2.55rem, 11vw, 5rem); }
-  .hero-content > p { margin-top: 28px; font-size: 1rem; }
+  .hero h1 { font-size: clamp(2.65rem, 12vw, 5rem); line-height: .92; }
+  .hero-content > p {
+    margin-top: 24px;
+    font-size: clamp(1.05rem, 4.35vw, 1.3rem);
+    line-height: 1.4;
+  }
   .hero-categories { margin-top: 38px; gap: 8px; }
   .hero-category { min-height: 44px; padding: 0 16px; font-size: 0.88rem; }
   .hero-category-arrow { width: 44px; min-height: 44px; flex-basis: 44px; }
