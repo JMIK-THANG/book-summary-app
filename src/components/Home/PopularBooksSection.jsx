@@ -16,7 +16,9 @@ const supportingStacks = [
 ];
 
 const cardTransition = { type: "tween", duration: 0.72, ease: [0.42, 0, 0.28, 1] };
+const shelfTransition = { type: "tween", duration: 0.5, ease: "easeInOut" };
 const instant = { duration: 0 };
+const shelfQuery = "(max-width: 850px)";
 
 export const PopularBooksSection = ({ mostViewedBooks }) => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -24,8 +26,10 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
   const [candidateIndex, setCandidateIndex] = useState(null);
   const [pointerInRow, setPointerInRow] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState(null);
+  const [isShelf, setIsShelf] = useState(() => window.matchMedia(shelfQuery).matches);
   const reducedMotion = useReducedMotion();
   const previewMotion = new URLSearchParams(window.location.search).get("motion") === "on";
+  const shouldAnimate = !reducedMotion || previewMotion;
   const foregroundIndex = hoveredIndex ?? focusedIndex;
   const hasThreeCards = mostViewedBooks?.length === 3;
   const isStacked = hasThreeCards && foregroundIndex === null && !pointerInRow;
@@ -34,15 +38,22 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
     : null;
 
   useEffect(() => {
-    if (candidateIndex === null || candidateIndex === hoveredIndex) return;
+    const media = window.matchMedia(shelfQuery);
+    const update = () => setIsShelf(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (isShelf || candidateIndex === null || candidateIndex === hoveredIndex) return;
     // Let the opening pose read before selecting a card under a stationary pointer.
     const delay = hoveredIndex === null ? 720 : 180;
     const timer = window.setTimeout(() => setHoveredIndex(candidateIndex), delay);
     return () => window.clearTimeout(timer);
-  }, [candidateIndex, hoveredIndex]);
+  }, [candidateIndex, hoveredIndex, isShelf]);
 
   const trackPointer = (event) => {
-    if (event.pointerType === "touch") return;
+    if (isShelf || event.pointerType === "touch") return;
     setPointerInRow(true);
     // Read the stationary links, which keep their bounds as each card face moves.
     const index = Array.from(event.currentTarget.children).findIndex((slot) => {
@@ -100,6 +111,7 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
         >
           {mostViewedBooks.map((book, index) => {
             const foreground = index === (isStacked ? 1 : foregroundIndex);
+            const shelfActive = !shouldAnimate || activeIndex === index;
             const pose = isStacked
               ? restingStack[index]
               : {
@@ -113,7 +125,6 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
                 to={`/library/${book.id}`}
                 key={book.id}
                 className="popular-book-row"
-                data-in-view={activeIndex === index}
                 data-foreground={foreground}
                 onFocus={(event) => {
                   setFocusedIndex(event.currentTarget.matches(":focus-visible") ? index : null);
@@ -122,8 +133,13 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
                 <motion.div
                   className="popular-card-face"
                   initial={false}
-                  animate={pose}
-                  transition={reducedMotion && !previewMotion ? instant : cardTransition}
+                  animate={isShelf ? {
+                    x: "0%",
+                    y: 0,
+                    rotate: shelfActive ? 0 : index % 2 ? -2 : 2,
+                    scale: shelfActive ? 1 : 0.96,
+                  } : { ...pose, scale: 1 }}
+                  transition={shouldAnimate ? (isShelf ? shelfTransition : cardTransition) : instant}
                 >
                   <div className="popular-row-information">
                     <h3>{book.title}</h3>

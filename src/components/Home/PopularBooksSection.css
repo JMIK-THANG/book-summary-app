@@ -9,7 +9,6 @@
 }
 
 .popular-book-row {
-  --card-tilt: -3deg;
   position: relative;
   display: flex;
   min-width: 0;
@@ -66,22 +65,14 @@
     scrollbar-width: none;
   }
   .popular-list::-webkit-scrollbar { display: none; }
-  .popular-card-face { transform: none !important; }
   .popular-book-row {
-    --card-tilt: 2deg;
     flex: 0 0 min(82%, 28rem);
     min-height: 19rem;
     scroll-snap-align: start;
-    transform: rotate(var(--card-tilt)) scale(.96);
-    transition: transform 0.5s ease-in-out;
   }
-  .popular-book-row:nth-child(even) { --card-tilt: -2deg; }
-  .popular-book-row[data-in-view="true"] { transform: rotate(0) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .popular-list .popular-book-row,
-  .popular-list .popular-card-face { transition: none; transform: none; }
   .popular-list { scroll-snap-type: x proximity; }
 }
 
