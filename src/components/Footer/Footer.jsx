@@ -14,21 +14,19 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-main">
         <div className="footer-container footer-intro">
-          <Link to="/" className="footer-logo" onClick={scrollHomeToTop} aria-label="1989 home">
-            19<span>89</span>
-          </Link>
+          <div className="footer-brand">
+            <Link to="/" className="footer-logo" onClick={scrollHomeToTop} aria-label="1989 home">
+              19<span>89</span>
+            </Link>
+            <p className="footer-tagline">Big ideas from books, made simple.</p>
+          </div>
           <nav className="footer-navigation" aria-label="Footer navigation">
             <NavLink to="/" end onClick={scrollHomeToTop}>Home</NavLink>
             <NavLink to="/library">Library</NavLink>
             <NavLink to="/short-reads">Short Reads</NavLink>
             <NavLink to="/about">About</NavLink>
           </nav>
-        </div>
-        <div className="footer-feature">
           <img className="footer-photo" src={bookStack} alt="" width="1000" height="667" loading="lazy" />
-          <div className="footer-container footer-feature-content">
-            <p className="footer-tagline">Big ideas from books, made simple.</p>
-          </div>
         </div>
       </div>
       <div className="footer-bottom">

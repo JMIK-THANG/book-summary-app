@@ -10,11 +10,11 @@
 .footer-container { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
 
 .footer-intro {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-  padding-block: clamp(1.25rem, 3vw, 2.25rem);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
 }
 
 .footer-logo {
@@ -27,9 +27,9 @@
 .footer-logo span { color: var(--footer-accent); }
 
 .footer-navigation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem clamp(1rem, 3vw, 2.6rem);
+  display: grid;
+  justify-items: start;
+  gap: .2rem;
 }
 
 .footer-navigation a {
@@ -49,36 +49,21 @@
   text-underline-offset: .45em;
 }
 
-.footer-feature {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-top: 1px solid #e5d6c6;
-}
-
 .footer-photo {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 59%;
-  height: 100%;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center 52%;
   filter: sepia(.16);
-  mask-image: linear-gradient(to right, transparent, #000 36%);
-  z-index: -1;
-}
-
-.footer-feature-content {
-  display: grid;
-  align-items: center;
-  min-height: clamp(250px, 28vw, 420px);
-  padding-block: 2.5rem;
+  border-radius: 1.25rem;
 }
 
 .footer-tagline {
-  max-width: min(51%, 17ch);
-  margin: 0;
-  font: 700 clamp(2.2rem, 4.65vw, 4.6rem)/1.04 Georgia, serif;
+  max-width: 17ch;
+  margin: 1rem 0 0;
+  font: 700 clamp(2rem, 3.6vw, 3.65rem)/1.04 Georgia, serif;
   letter-spacing: -.045em;
   text-wrap: balance;
 }
@@ -107,17 +92,8 @@
 
 @media (max-width: 650px) {
   .footer-container { width: calc(100% - 36px); }
-  .footer-intro { flex-wrap: wrap; gap: .6rem 1rem; }
-  .footer-feature-content { min-height: 0; padding-block: 2rem; }
-  .footer-tagline { max-width: 17ch; }
-  .footer-photo {
-    position: static;
-    display: block;
-    width: 100%;
-    height: clamp(160px, 49vw, 275px);
-    mask-image: linear-gradient(to bottom, transparent, #000 28%);
-  }
-  .footer-feature { display: flex; flex-direction: column; }
-  .footer-feature-content { order: -1; }
+  .footer-intro { grid-template-columns: minmax(0, 1fr); }
+  .footer-navigation { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-photo { aspect-ratio: 16 / 9; }
   .footer-bottom-content { flex-wrap: wrap; }
 }

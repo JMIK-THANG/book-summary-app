@@ -1,7 +1,7 @@
 import { BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import heroArtwork from "../../assets/hero-paper-ribbons.png";
+import heroArtwork from "../../assets/home-blue-orbs.jpg";
 import { categories } from "../../data/categories";
 import "./HeroSection.css";
 
@@ -82,7 +82,7 @@ export const HeroSection = ({ navigation }) => {
   return (
     <div className="home-masthead">
       <picture className="hero-artwork" aria-hidden="true">
-        <img src={heroArtwork} alt="" width="1536" height="1024" fetchPriority="high" />
+        <img src={heroArtwork} alt="" width="1920" height="1278" fetchPriority="high" />
       </picture>
       {navigation}
       <section className="hero" aria-labelledby="home-hero-title">
