@@ -122,7 +122,7 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
 
             return (
               <Link
-                to={`/library/${book.id}`}
+                to={`/books/${book.id}`}
                 key={book.id}
                 className="popular-book-row"
                 data-foreground={foreground}

@@ -96,28 +96,28 @@
   margin-top: 14px;
   min-height: 82px;
   padding: 10px clamp(14px, 2.4vw, 36px);
-  border: 1px solid #fff9f2;
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: #fff5ec;
+  background: transparent;
 }
 .home-masthead .logo-link { color: var(--masthead-ink); }
-.home-masthead .logo-accent { color: inherit; }
+.home-masthead .logo-accent { color: var(--masthead-plum); }
 .home-masthead .nav-link,
 .home-masthead .login-btn {
   color: var(--masthead-ink);
-  background: #fff5ec;
+  background: transparent;
   border-color: var(--masthead-line);
 }
 .home-masthead .nav-primary .nav-link { padding-inline: clamp(18px, 2.2vw, 36px); }
 .home-masthead .nav-primary li:first-child .nav-link,
 .home-masthead .nav-link.active,
 .home-masthead .register-btn,
-.home-masthead .menu-btn { color: #000; background: #dec0e1; border-color: #c5a0cd; }
+.home-masthead .menu-btn { color: white; background: var(--masthead-ink); border-color: var(--masthead-ink); }
 .home-masthead .nav-primary li:first-child .nav-link:hover,
-.home-masthead .register-btn:hover { background: #ebcfee; }
+.home-masthead .register-btn:hover { background: #34445d; }
 .home-masthead .nav-link:hover:not(.active),
-.home-masthead .login-btn:hover { background: #eedfed; }
-.home-masthead .nav-primary li:first-child .nav-link:hover { background: #ebcfee; }
+.home-masthead .login-btn:hover { background: var(--masthead-paper); }
+.home-masthead .nav-primary li:first-child .nav-link:hover { color: var(--masthead-ink); background: var(--masthead-paper); }
 .user-name { font-size: 0.92rem; font-weight: 600; white-space: nowrap; }
 
 .nav-link:focus-visible,

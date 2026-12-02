@@ -72,7 +72,15 @@ function App() {
       )}
       <ScrollToTop />
       <Routes>
-        <Route path="/" element={<Home books={books} navigation={navigation} />} />
+        <Route path="/" element={
+          <Home
+            books={books}
+            navigation={navigation}
+            shortReads={shortReads}
+            shortReadsLoading={shortReadsLoading}
+            shortReadsError={shortReadsError}
+          />
+        } />
         <Route path="/about" element={<About />} />
         <Route
           path="/library"

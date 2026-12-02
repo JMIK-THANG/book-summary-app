@@ -37,7 +37,7 @@ export const LatestBooksSection = ({ latestBooks }) => {
 
             return (
               <Link
-                to={"/library/" + book.id}
+                to={"/books/" + book.id}
                 key={book.id}
                 className="latest-book-card"
                 aria-labelledby={titleId}

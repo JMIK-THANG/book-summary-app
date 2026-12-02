@@ -75,7 +75,8 @@ const Navbar = ({ openLogin, openRegister, currentUser, logout }) => {
         </Link>
 
         <ul className="nav-primary" id="navigation-menu">
-          <li><NavLink to="/library" className={getNavLinkClass}>Books</NavLink></li>
+          <li><NavLink to="/" end className={getNavLinkClass} onClick={handleHomeClick}>Home</NavLink></li>
+          <li><NavLink to="/library" className={getNavLinkClass}>Library</NavLink></li>
           <li><NavLink to="/short-reads" className={getNavLinkClass}>Short Reads</NavLink></li>
           <li><NavLink to="/about" className={getNavLinkClass}>About</NavLink></li>
         </ul>
@@ -118,9 +119,10 @@ const Navbar = ({ openLogin, openRegister, currentUser, logout }) => {
               </button>
             </div>
             <div className="mobile-menu-links">
-          <NavLink to="/library" className={getNavLinkClass} onClick={closeMenu}>All Book Summaries</NavLink>
-          <NavLink to="/short-reads" className={getNavLinkClass} onClick={closeMenu}>Short Reads</NavLink>
-          <NavLink to="/about" className={getNavLinkClass} onClick={closeMenu}>About 1989</NavLink>
+              <NavLink to="/" end className={getNavLinkClass} onClick={handleHomeClick}>Home</NavLink>
+              <NavLink to="/library" className={getNavLinkClass} onClick={closeMenu}>Library</NavLink>
+              <NavLink to="/short-reads" className={getNavLinkClass} onClick={closeMenu}>Short Reads</NavLink>
+              <NavLink to="/about" className={getNavLinkClass} onClick={closeMenu}>About</NavLink>
             </div>
           <div className="mobile-account-actions">{accountActions}</div>
           </div>

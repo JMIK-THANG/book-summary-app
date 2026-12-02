@@ -1,18 +1,20 @@
 import { HeroSection } from "../../components/Home/HeroSection";
-import { FinalCTA } from "../../components/Home/FinalCTA";
+import CategorySection from "../../components/Home/CategorySection";
 import { LatestBooksSection } from "../../components/Home/LatestBooksSection";
 import { PopularBooksSection } from "../../components/Home/PopularBooksSection";
+import { ShortReadsSection } from "../../components/Home/ShortReadsSection";
 import { useHome } from "../../hooks/useHome";
 import "./Home.css";
 
-const Home = ({ books = [], navigation }) => {
+const Home = ({ books = [], navigation, shortReads, shortReadsLoading, shortReadsError }) => {
   const { latestBooks, mostViewedBooks } = useHome(books);
   return (
     <main className="home">
       <HeroSection navigation={navigation} />
       <LatestBooksSection latestBooks={latestBooks} />
       <PopularBooksSection mostViewedBooks={mostViewedBooks} />
-      <FinalCTA />
+      <ShortReadsSection shortReads={shortReads} isLoading={shortReadsLoading} error={shortReadsError} />
+      <CategorySection />
     </main>
   );
 };

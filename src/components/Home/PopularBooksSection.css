@@ -1,5 +1,10 @@
-.popular-section { padding: clamp(48px, 7vw, 92px) 0; background: #fff; }
-.popular-section .popular-heading { margin-bottom: clamp(12px, 3vw, 30px); }
+.popular-section {
+  padding: clamp(48px, 7vw, 92px) 0;
+  background: #fff;
+}
+.popular-section .popular-heading {
+  margin-bottom: clamp(12px, 3vw, 30px);
+}
 
 .popular-list {
   display: grid;
@@ -28,10 +33,19 @@
   border-radius: inherit;
   background: #f4dbca;
 }
-.popular-book-row:nth-child(3n + 2) .popular-card-face { background: #ead9e9; }
-.popular-book-row:nth-child(3n) .popular-card-face { background: #dbe7ed; }
+.popular-book-row:nth-child(3n + 2) .popular-card-face {
+  background: #ead9e9;
+}
+.popular-book-row:nth-child(3n) .popular-card-face {
+  background: #dbe7ed;
+}
 
-.popular-row-information h3 { margin: 0; font-size: clamp(1.1rem, 2vw, 1.55rem); line-height: 1.18; overflow-wrap: anywhere; }
+.popular-row-information h3 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
 .popular-excerpt {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -41,15 +55,30 @@
   margin-top: 10px;
   line-height: 1.5;
 }
-.popular-author { margin-top: auto; padding-top: 12px; font-size: .95rem; font-style: italic; }
+.popular-author {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 0.95rem;
+  font-style: italic;
+}
 
 @media (min-width: 851px) {
-  .popular-list { gap: clamp(24px, 3vw, 40px); }
+  .popular-list {
+    gap: clamp(24px, 3vw, 40px);
+  }
   /* The parent tracks hover. Clicks follow each visible face. */
-  .popular-book-row { pointer-events: none; }
-  .popular-card-face { pointer-events: auto; }
-  .popular-book-row[data-foreground="true"] { z-index: 1; }
-  .popular-book-row:focus-visible { z-index: 2; }
+  .popular-book-row {
+    pointer-events: none;
+  }
+  .popular-card-face {
+    pointer-events: auto;
+  }
+  .popular-book-row[data-foreground="true"] {
+    z-index: 1;
+  }
+  .popular-book-row:focus-visible {
+    z-index: 2;
+  }
 }
 
 @media (max-width: 850px) {
@@ -64,7 +93,9 @@
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
-  .popular-list::-webkit-scrollbar { display: none; }
+  .popular-list::-webkit-scrollbar {
+    display: none;
+  }
   .popular-book-row {
     flex: 0 0 min(82%, 28rem);
     min-height: 19rem;
@@ -73,6 +104,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .popular-list { scroll-snap-type: x proximity; }
+  .popular-list {
+    scroll-snap-type: x proximity;
+  }
 }
-
