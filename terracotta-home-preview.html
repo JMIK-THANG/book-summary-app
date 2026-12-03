@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>1989 homepage — terracotta preview</title>
+    <style>
+      body { margin: 0; }
+      iframe { display: block; width: 100%; height: 100dvh; border: 0; }
+    </style>
+  </head>
+  <body>
+    <iframe id="homepage" title="1989 homepage with the terracotta hero"></iframe>
+    <script type="module">
+      const homepage = document.getElementById("homepage");
+      homepage.addEventListener("load", () => {
+        const page = homepage.contentDocument;
+        if (!page?.head) return;
+        const style = page.createElement("style");
+        style.textContent = ".hero-artwork img { content: url('/src/assets/terracotta-hero.png'); }";
+        page.head.append(style);
+      });
+      homepage.src = "/";
+    </script>
+  </body>
+</html>

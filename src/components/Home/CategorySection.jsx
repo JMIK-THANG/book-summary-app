@@ -24,9 +24,9 @@ export default function CategorySection() {
           {categoryLinks.map(({ name, to, icon: Icon }, index) => (
             <motion.li key={to} {...editorialEntrance(index, reducedMotion)}>
               <MotionLink to={to} variants={editorialCardMotion}>
-                <Icon size={23} aria-hidden="true" />
+                <Icon size={30} strokeWidth={1.75} aria-hidden="true" />
                 <span>{name}</span>
-                <motion.span className="home-category-arrow" variants={editorialArrowMotion} aria-hidden="true"><ArrowRight size={18} /></motion.span>
+                <motion.span className="home-category-arrow" variants={editorialArrowMotion} aria-hidden="true"><ArrowRight size={20} strokeWidth={1.75} /></motion.span>
               </MotionLink>
             </motion.li>
           ))}

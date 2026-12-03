@@ -1,68 +1,87 @@
 .home-masthead {
+  --masthead-background: #f2d8c5;
+  --masthead-paper: #f7f2e9;
+  --masthead-accent: #c87959;
+  --masthead-ink: #29241f;
+  --masthead-secondary: #625950;
   position: relative;
   isolation: isolate;
-  --masthead-background: #fcdac3;
-  background:
-    radial-gradient(ellipse 4% 8% at 15% 27%, #ffaa88 98%, transparent 100%),
-    radial-gradient(ellipse 8% 15% at 3% 82%, #fb8544 99%, transparent 100%),
-    radial-gradient(ellipse 5% 10% at 86% 80%, var(--masthead-background) 98%, transparent 100%),
-    radial-gradient(ellipse 7% 13% at 100% 92%, #fb8544 99%, transparent 100%),
-    radial-gradient(ellipse 75% 38% at 72% 110%, #ffaa88 99%, transparent 100%),
-    var(--masthead-background);
-  border-radius: 0 0 clamp(28px, 5vw, 72px) clamp(28px, 5vw, 72px);
+  background: var(--masthead-background);
+  border-radius: 0 0 14px 14px;
 }
-
-.home-masthead .site-header { background: transparent; }
 
 .hero {
-  position: relative;
-  min-height: clamp(420px, 43vw, 610px);
   display: grid;
   place-items: center;
-  overflow: hidden;
-  color: var(--home-ink);
+  min-height: clamp(400px, 41vw, 560px);
+  color: var(--masthead-ink);
+  border-radius: inherit;
+  background: #f8ebdc url("../../assets/hero-background.png") center bottom / cover no-repeat;
 }
 
-.hero-stamp {
-  position: absolute;
-  right: clamp(20px, 4vw, 56px);
-  bottom: 22px;
-  width: 72px;
-  aspect-ratio: 1;
-  display: grid;
-  align-content: center;
+.hero-content {
+  width: min(34%, 620px);
+  padding-block: clamp(56px, 7vw, 104px);
   text-align: center;
-  gap: 4px;
-  border: 1px solid #893427;
-  border-radius: 50%;
-  background: #fbe3ca;
-  color: #702c21;
-  transform: rotate(-8deg);
 }
-.hero-stamp strong { font: bold 1.4rem/1 Georgia, serif; }
-.hero-stamp span { font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.hero-content { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: clamp(52px, 7vw, 92px) 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.hero h1 { max-width: 950px; margin: 0; color: #20374b; font-size: clamp(3rem, 7.5vw, 7.5rem); font-weight: 900; line-height: .94; letter-spacing: -.055em; text-wrap: balance; }
-.hero-content > p { max-width: 820px; margin: 28px auto 0; font-size: clamp(1.08rem, 1.7vw, 1.42rem); line-height: 1.55; text-wrap: balance; }
-.hero .hero-explore { margin-top: 26px; min-height: 54px; padding-inline: 28px; }
-@media (max-width: 760px) {
-  .hero { min-height: 365px; border-radius: 0 0 36px 36px; }
-  .hero-content { width: min(100% - 32px, 1120px); padding: 56px 0 66px; }
-  .hero h1 { font-size: clamp(2.65rem, 12vw, 5rem); line-height: .92; }
-  .hero-content > p {
-    margin-top: 24px;
-    font-size: clamp(1.05rem, 4.35vw, 1.3rem);
-    line-height: 1.4;
+
+.hero h1 {
+  margin: 0;
+  font: 700 clamp(2.45rem, 4.8vw, 5.75rem)/1.05 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.hero-content > p {
+  max-width: 42ch;
+  margin: 22px auto 0;
+  color: var(--masthead-secondary);
+  font-size: clamp(1.1875rem, 1.65vw, 1.3125rem);
+  font-weight: 400;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.home .hero .hero-explore {
+  margin-top: 26px;
+  min-height: 50px;
+  padding-inline: 24px;
+  border-color: var(--masthead-ink);
+  border-radius: 8px;
+  background: var(--masthead-ink);
+  color: var(--masthead-paper);
+}
+
+.home .hero .hero-explore:hover { background: #44382f; }
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 0;
+    padding-bottom: 50vw;
+    background-size: 100% auto;
   }
+
+  .hero-content {
+    width: min(620px, calc(100% - 40px));
+    padding-block: clamp(38px, 6vw, 56px);
+  }
+
+  .hero h1 { font-size: clamp(2.45rem, 7vw, 3.75rem); }
+}
+.hero {
+  position: relative;
+  border-radius: 0;
 }
 
-.home-masthead { display: flow-root; border-radius: 0 0 clamp(28px, 4vw, 42px) clamp(28px, 4vw, 42px); }
-.hero h1 { color: var(--masthead-ink); }
-.hero-content > p { color: #211714; font-weight: 600; max-width: 38ch; }
+.hero-shelf-curve {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 50px;
+  fill: var(--home-shelf-paper);
+  pointer-events: none;
+}
 
-.home-masthead {
-  --masthead-ink: #29221f;
-  --masthead-plum: #813d31;
-  --masthead-paper: #fcf1e4;
-  --masthead-line: #813d31;
+@media (max-width: 900px) {
+  .hero-shelf-curve { height: 28px; }
 }

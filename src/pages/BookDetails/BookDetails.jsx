@@ -17,14 +17,11 @@ const BookDetails = ({
 
   const [comments, setComments] = useState([]);
   const [comment, setComment] = useState("");
-  const [commentsLoading, setCommentsLoading] =
-    useState(true);
+  const [commentsLoading, setCommentsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [commentError, setCommentError] = useState("");
 
-  const book = books.find(
-    (item) => Number(item.id) === Number(id),
-  );
+  const book = books.find((item) => Number(item.id) === Number(id));
 
   // Returns to the filtered Library when state is available.
   const backTo = location.state?.from || "/library";
@@ -35,30 +32,21 @@ const BookDetails = ({
     setCommentsLoading(true);
 
     try {
-      const response = await fetch(
-        `${backendUrl}/comments/${id}`,
-      );
+      const response = await fetch(`${backendUrl}/comments/${id}`);
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Could not load comments.",
-        );
+        throw new Error(data.message || "Could not load comments.");
       }
 
       if (data.status === "success") {
-        setComments(
-          Array.isArray(data.data) ? data.data : [],
-        );
+        setComments(Array.isArray(data.data) ? data.data : []);
       } else {
         setComments([]);
       }
     } catch (error) {
-      console.error(
-        "Error fetching comments:",
-        error.message,
-      );
+      console.error("Error fetching comments:", error.message);
 
       setComments([]);
     } finally {
@@ -109,32 +97,27 @@ const BookDetails = ({
     try {
       const token = localStorage.getItem("token");
 
-      const response = await fetch(
-        `${backendUrl}/comments`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(token
-              ? {
-                  Authorization: `Bearer ${token}`,
-                }
-              : {}),
-          },
-          body: JSON.stringify({
-            user_id: currentUser.id,
-            book_id: Number(id),
-            comment: cleanComment,
-          }),
+      const response = await fetch(`${backendUrl}/comments`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token
+            ? {
+                Authorization: `Bearer ${token}`,
+              }
+            : {}),
         },
-      );
+        body: JSON.stringify({
+          user_id: currentUser.id,
+          book_id: Number(id),
+          comment: cleanComment,
+        }),
+      });
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Could not post comment.",
-        );
+        throw new Error(data.message || "Could not post comment.");
       }
 
       if (data.status === "success") {
@@ -142,10 +125,7 @@ const BookDetails = ({
         await getComments();
       }
     } catch (error) {
-      console.error(
-        "Error adding comment:",
-        error.message,
-      );
+      console.error("Error adding comment:", error.message);
 
       setCommentError(error.message);
     } finally {
@@ -156,11 +136,7 @@ const BookDetails = ({
   if (isLoading) {
     return (
       <main className="book-details-page">
-        <div
-          className="book-loading"
-          role="status"
-          aria-live="polite"
-        >
+        <div className="book-loading" role="status" aria-live="polite">
           <span className="book-loading-spinner" />
           <p>Loading book...</p>
         </div>
@@ -180,14 +156,10 @@ const BookDetails = ({
             <h1>Book not found</h1>
 
             <p>
-              This book may have been removed or the address may
-              be incorrect.
+              This book may have been removed or the address may be incorrect.
             </p>
 
-            <Link
-              to="/library"
-              className="book-library-button"
-            >
+            <Link to="/library" className="book-library-button">
               Explore Library
             </Link>
           </div>
@@ -265,13 +237,8 @@ const BookDetails = ({
                 required
               />
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-              >
-                {isSubmitting
-                  ? "Posting..."
-                  : "Post Comment"}
+              <button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? "Posting..." : "Post Comment"}
               </button>
 
               {commentError && (
@@ -281,27 +248,16 @@ const BookDetails = ({
               )}
             </form>
           ) : (
-            <p className="login-message">
-              Please log in to leave a comment.
-            </p>
+            <p className="login-message">Please log in to leave a comment.</p>
           )}
 
           {commentsLoading ? (
-            <p className="comments-loading">
-              Loading comments...
-            </p>
+            <p className="comments-loading">Loading comments...</p>
           ) : comments.length > 0 ? (
             <div className="comments-list">
               {comments.map((item) => (
-                <article
-                  className="comment-card"
-                  key={item.id}
-                >
-                  <h3>
-                    {item.name ||
-                      item.username ||
-                      "Reader"}
-                  </h3>
+                <article className="comment-card" key={item.id}>
+                  <h3>{item.name || item.username || "Reader"}</h3>
 
                   <p>{item.comment}</p>
                 </article>
@@ -309,8 +265,7 @@ const BookDetails = ({
             </div>
           ) : (
             <p className="no-comments">
-              No comments yet. Be the first to share your
-              thoughts.
+              No comments yet. Be the first to share your thoughts.
             </p>
           )}
         </section>

@@ -20,7 +20,7 @@ const ScrollToTop = () => {
             syncTouch: false,
             lerp: 0.09,
             allowNestedScroll: true,
-            prevent: (node) => node.matches("dialog, textarea, select, input, .hero-category-shelf"),
+            prevent: (node) => node.matches("dialog, textarea, select, input"),
           });
     };
 
