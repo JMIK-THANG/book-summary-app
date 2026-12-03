@@ -91,7 +91,6 @@ export const LatestBooksSection = ({ latestBooks }) => {
             <ShelfBook key={book.id + ":" + book.image} book={book} />
           ))}
         </ul>
-        <div className="latest-books-shelf-edge" aria-hidden="true" />
 
         <Link to="/library" className="primary-button latest-books-view-all">
           View all books <ArrowRight size={18} aria-hidden="true" />
