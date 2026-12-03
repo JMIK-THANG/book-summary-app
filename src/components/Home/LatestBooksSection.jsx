@@ -1,60 +1,101 @@
-import { ArrowRight, BookOpen } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
+import { useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
-import { categories } from "../../data/categories";
+import { getCoverColor } from "./coverColor";
 import "./LatestBooksSection.css";
 
-function getExcerpt(summary) {
-  const text = String(summary ?? "")
-    .replace(/^\s{0,3}#{1,6}\s+/gm, "")
-    .replace(/\*\*|__/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+function ShelfBook({ book }) {
+  const [coverColor, setCoverColor] = useState(null);
+  useEffect(() => {
+    if (!book.image) return;
+    let current = true;
+    getCoverColor(book.image).then((color) => {
+      if (current) setCoverColor(color);
+    });
+    return () => { current = false; };
+  }, [book.image]);
 
-  if (text.length <= 180) return text;
-  const preview = text.slice(0, 180);
-  return (preview.replace(/\s+\S*$/, "") || preview) + "…";
+  return (
+    <li className="latest-book-slot">
+      <Link to={`/books/${book.id}`} className="latest-book-card" aria-label={book.title || "View book details"}
+        style={{ "--book-color": coverColor ?? undefined }}
+      >
+        <div className="latest-book-volume" aria-hidden="true">
+          <div className="latest-book-cover">
+            {book.image ? <img src={book.image} alt="" loading="lazy" /> : <BookOpen size={38} />}
+          </div>
+        </div>
+        <span className="latest-book-action" aria-hidden="true">Read summary</span>
+      </Link>
+    </li>
+  );
 }
 
 export const LatestBooksSection = ({ latestBooks }) => {
-  if (!latestBooks?.length) return null;
+  const shelfRef = useRef(null);
+  const reducedMotion = useReducedMotion();
+  const count = latestBooks?.length ?? 0;
+  const [edges, setEdges] = useState({ start: true, end: true });
+
+  useEffect(() => {
+    const shelf = shelfRef.current;
+    if (!shelf) return;
+    const update = () => {
+      const start = shelf.scrollLeft <= 1;
+      const end = shelf.scrollLeft >= shelf.scrollWidth - shelf.clientWidth - 1;
+      setEdges((previous) => previous.start === start && previous.end === end ? previous : { start, end });
+    };
+    const sizes = new ResizeObserver(update);
+    sizes.observe(shelf);
+    shelf.addEventListener("scroll", update, { passive: true });
+    return () => {
+      sizes.disconnect();
+      shelf.removeEventListener("scroll", update);
+    };
+  }, [count]);
+
+  function moveShelf(direction) {
+    const shelf = shelfRef.current;
+    const [first, second] = shelf.children;
+    if (!second) return;
+    shelf.scrollBy({
+      left: direction * (second.offsetLeft - first.offsetLeft),
+      behavior: reducedMotion ? "instant" : "smooth",
+    });
+  }
+
+  if (!count) return null;
 
   return (
     <section className="latest-books-section" aria-labelledby="latest-books-title">
       <div className="section-container">
         <div className="section-heading-row">
-          <h2 id="latest-books-title">Freshly summarized</h2>
-          <Link to="/library" className="primary-button">
-            View all books <ArrowRight size={18} aria-hidden="true" />
-          </Link>
+          <h2 id="latest-books-title">Freshly Summarized</h2>
+          {(!edges.start || !edges.end) && (
+            <div className="latest-books-controls">
+              <button type="button" aria-label="Previous book" aria-controls="latest-books-shelf"
+                disabled={edges.start} onClick={() => moveShelf(-1)}>
+                <ArrowLeft size={20} aria-hidden="true" />
+              </button>
+              <button type="button" aria-label="Next book" aria-controls="latest-books-shelf"
+                disabled={edges.end} onClick={() => moveShelf(1)}>
+                <ArrowRight size={20} aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
 
-        <div className="latest-books-grid">
-          {latestBooks.map((book) => {
-            const category = String(book.category ?? "").trim();
-            const categoryName = categories.find(({ value }) => value === category.toLowerCase())?.name ?? category;
-            const excerpt = getExcerpt(book.summary);
-            const titleId = "latest-book-title-" + book.id;
+        <ul className="latest-books-grid" id="latest-books-shelf" ref={shelfRef} data-lenis-prevent>
+          {latestBooks.map((book) => (
+            <ShelfBook key={book.id + ":" + book.image} book={book} />
+          ))}
+        </ul>
+        <div className="latest-books-shelf-edge" aria-hidden="true" />
 
-            return (
-              <Link
-                to={"/books/" + book.id}
-                key={book.id}
-                className="latest-book-card"
-                aria-labelledby={titleId}
-              >
-                <div className="latest-book-cover" aria-hidden="true">
-                  {book.image ? <img src={book.image} alt="" loading="lazy" /> : <BookOpen size={38} />}
-                </div>
-                <div className="latest-book-information">
-                  {categoryName && <span className="latest-book-category">{categoryName}</span>}
-                  <h3 id={titleId}>{book.title}</h3>
-                  {book.author && <p className="latest-book-author">By {String(book.author).replace(/^by\s+/i, "")}</p>}
-                  {excerpt && <p className="latest-book-excerpt">{excerpt}</p>}
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+        <Link to="/library" className="primary-button latest-books-view-all">
+          View all books <ArrowRight size={18} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );
