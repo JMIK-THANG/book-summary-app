@@ -112,7 +112,6 @@
 .text-link:focus-visible,
 .latest-book-card:focus-visible,
 .popular-book-row:focus-visible,
-.home-short-read-link:focus-visible,
 .home-categories-list a:focus-visible {
   outline: 3px solid var(--home-focus);
   outline-offset: 4px;
@@ -142,12 +141,6 @@
 .home .popular-book-row:nth-child(3n + 2) .popular-card-face { background: #f1e5d7; }
 .home .popular-book-row:nth-child(3n) .popular-card-face { background: #e7c5b2; }
 
-.home-short-reads,
-.home-categories {
-  padding-block: clamp(48px, 7vw, 92px);
-}
-
-.home-short-reads { background: #ead9cc; }
 .home-categories {
   padding-block: clamp(48px, 8vw, 120px);
   background: #efe3d3 url("../../assets/category-reading-room.jpg") right bottom / cover no-repeat;
@@ -159,10 +152,8 @@
   text-decoration: none;
 }
 .home .popular-heading h2,
-.home-short-reads .section-heading-row h2,
 .home-categories .section-heading-row h2 { font-family: Georgia, "Times New Roman", serif; }
 
-.home-short-reads-list,
 .home-categories-list {
   display: grid;
   gap: 1rem;
@@ -171,86 +162,6 @@
   list-style: none;
 }
 
-.home-short-reads-list {
-  grid-template-columns: min(68%, 35rem);
-  justify-content: center;
-  gap: 0;
-  padding-block: 12px;
-  overflow: clip;
-  isolation: isolate;
-  perspective: 1100px;
-  touch-action: pan-y;
-}
-.home-short-reads-list > li { grid-area: 1 / 1; min-width: 0; }
-.home-short-reads-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: .75rem;
-  font-variant-numeric: tabular-nums;
-}
-.home-short-reads-controls button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--home-ink);
-  cursor: pointer;
-}
-.home-short-reads-controls button:hover { background: #fcf3e6; }
-
-.home-short-read-link {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: clamp(1.25rem, 3vw, 2.3rem);
-  min-height: clamp(250px, 32vw, 330px);
-  border-top: 3px solid #a35d47;
-  background: #fcf3e6;
-  color: var(--home-ink);
-  text-decoration: none;
-}
-
-.home-short-reads-list > :first-child .home-short-read-link {
-  background: #eabb9f;
-}
-.home-short-reads-list > :nth-child(3) .home-short-read-link {
-  background: #c98b75;
-}
-
-.home-short-read-link h3 {
-  margin: 0;
-  overflow-wrap: anywhere;
-  font: 700 clamp(1.35rem, 2.3vw, 1.85rem)/1.14 Georgia, serif;
-}
-
-.home-short-read-author { margin: .65rem 0 0; color: #493229; }
-.home-short-read-excerpt {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-  margin: .85rem 0 0;
-  line-height: 1.55;
-}
-
-.home-short-read-action {
-  display: inline-flex;
-  align-items: center;
-  gap: .65rem;
-  align-self: flex-start;
-  margin-top: auto;
-  padding-top: 1.4rem;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: .22em;
-}
-.home-short-read-action span,
 .home-category-arrow { display: inline-flex; }
 
 .home-categories-list {
@@ -292,13 +203,6 @@
 .home-categories-list a:focus-visible {
   background-color: color-mix(in srgb, var(--category-fill, #f7ecdfd9) 72%, #f8dec9d9);
   text-decoration: none;
-}
-
-.home-short-read-link:hover h3 { text-decoration: underline; text-underline-offset: .12em; }
-
-@media (max-width: 760px) {
-  .home-short-reads-list { grid-template-columns: min(80%, 27rem); }
-
 }
 
 @media (max-width: 540px) {
