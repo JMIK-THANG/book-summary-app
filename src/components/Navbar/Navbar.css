@@ -308,10 +308,32 @@
 }
 
 .home-masthead .navbar .mobile-menu-dialog { background: #f7f0e6; }
-.home-masthead .navbar :is(.logo-link, .logo-accent, .nav-link, .login-btn),
-.home-masthead .navbar .mobile-menu-dialog :is(.logo-link, .logo-accent, .user-name, .nav-link, .login-btn) {
-  color: #29241f;
+.home-masthead .navbar :is(.logo-link, .nav-link, .login-btn),
+.home-masthead .navbar .mobile-menu-dialog :is(.logo-link, .user-name, .nav-link, .login-btn) {
+  color: #4d3021;
 }
+
+.home-masthead .navbar :is(.logo-accent, .logo-title),
+.home-masthead .navbar .mobile-menu-dialog .logo-accent {
+  color: #9c5235;
+}
+
+.home-masthead .navbar > .menu-btn,
+.home-masthead .navbar .mobile-menu-dialog .menu-btn {
+  background: #352113;
+  color: #f7f0e6;
+  border: 1px solid #b86543;
+}
+
+.home-masthead .navbar > .menu-btn svg > :nth-child(2) {
+  stroke: #e3a387;
+}
+
+.home-masthead .navbar > .menu-btn:hover,
+.home-masthead .navbar .mobile-menu-dialog .menu-btn:hover {
+  background: #503320;
+}
+
 .home-masthead .nav-link::after { background: #b86543; }
 .home-masthead .navbar .nav-link.active,
 .home-masthead .navbar .mobile-menu-dialog .nav-link.active { color: #b86543; }
