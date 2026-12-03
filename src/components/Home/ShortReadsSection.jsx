@@ -4,19 +4,10 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import "./ShortReadsSection.css";
 
-const turnTransition = { duration: .72, ease: [.42, 0, .58, 1] };
-
 const paperMotion = {
-  enter: (direction) => ({ rotateY: direction < 0 ? -95 : 0, zIndex: direction < 0 ? 2 : 1 }),
-  settled: (direction) => ({ rotateY: 0, zIndex: direction < 0 ? 2 : 1 }),
-  exit: (direction) => ({
-    rotateY: direction > 0 ? -95 : [0, 0],
-    zIndex: direction > 0 ? 3 : 1,
-    transition: {
-      rotateY: turnTransition,
-      zIndex: { duration: 0 },
-    },
-  }),
+  enter: (direction) => ({ x: direction * 44, opacity: 0 }),
+  settled: { x: 0, opacity: 1 },
+  exit: (direction) => ({ x: direction * -44, opacity: 0 }),
 };
 
 function ArticleSheet({ article, direction, reducedMotion }) {
@@ -35,13 +26,13 @@ function ArticleSheet({ article, direction, reducedMotion }) {
       exit={reducedMotion ? undefined : "exit"}
       transition={reducedMotion
         ? { duration: 0 }
-        : { rotateY: turnTransition, zIndex: { duration: 0 } }}
+        : { duration: .65, ease: [.42, 0, .58, 1] }}
     >
       <h3>{article.title}</h3>
       {article.author && <p className="home-short-read-author">By {article.author}</p>}
       {excerpt && <p className="home-short-read-excerpt">{excerpt}</p>}
-      <Link to={`/short-reads/${article.id}`} className="home-short-read-action">
-        Read Article <ArrowRight size={19} aria-hidden="true" />
+      <Link to={`/short-reads/${article.id}`} className="primary-button home-short-read-action">
+        Continue Reading <ArrowRight size={19} aria-hidden="true" />
       </Link>
     </motion.article>
   );
@@ -109,18 +100,24 @@ export function ShortReadsSection({ shortReads = [], isLoading, error }) {
 
   return (
     <section className="home-short-reads" aria-labelledby="home-short-reads-title">
+      <svg className="home-short-reads-curves" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#FCDAC3" d="M930 0H1440V174C1250 165 1070 86 930 0ZM0 670C240 689 378 771 654 800H0Z" />
+        <path fill="#FFAA88" fillOpacity=".42" d="M1110 0H1440V174C1300 165 1184 92 1110 0ZM0 665C156 687 286 749 389 800H0Z" />
+      </svg>
       <div className="section-container">
         <div className="section-heading-row">
           <div>
             <h2 id="home-short-reads-title" className="home-section-title">Short <span>Reads</span></h2>
             <p>A quiet place for brief thoughts, reflections, and encouragement.</p>
           </div>
-          <Link to="/short-reads" className="text-link">View all Short Reads <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
         {isLoading ? <p role="status">Loading Short Reads…</p>
           : error ? <p role="status">{error}</p>
             : !articles.length ? <p>No Short Reads have been published yet.</p>
               : <ShortReadsCarousel key={articles.map(({ id }) => id).join(":")} articles={articles} />}
+        <Link to="/short-reads" className="primary-button home-short-reads-view-all">
+          View all Short Reads <ArrowRight size={18} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );
