@@ -7,6 +7,7 @@
 .latest-books-section h2 {
   font-family: Georgia, "Times New Roman", serif;
   letter-spacing: -.04em;
+  text-decoration: none;
 }
 
 .latest-books-section .section-heading-row {
@@ -64,8 +65,8 @@
   flex: 1;
   min-width: 0;
   aspect-ratio: 2 / 3;
-  margin-inline-end: 6px;
-  border-radius: 4px;
+  margin-inline-end: 3px;
+  border-radius: 9px;
   color: #fffaf1;
   text-decoration: none;
   isolation: isolate;
@@ -75,22 +76,23 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  background: color-mix(in srgb, var(--book-color) 68%, #211912);
+  box-shadow: 2px 3px 5px #29241f26;
 }
 
 .latest-book-volume::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 5px -6px 4px 10px;
-  border-radius: 0 4px 4px 0;
-  border-inline-end: 2px solid var(--book-ink);
+  inset: 5px -3px 5px 10px;
+  border-radius: 0 7px 7px 0;
+  border-inline-end: 1px solid var(--book-ink);
   background: #e7ddca;
-  box-shadow: 1px 2px 3px #29241f38;
 }
 
 .latest-book-cover {
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 clamp(8px, .85vw, 12px);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -105,8 +107,8 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 6px 0 color-mix(in srgb, var(--book-color) 70%, #1a1410),
-              inset 8px 0 #fff2;
+  pointer-events: none;
+  box-shadow: inset 2px 0 #ffffff30, inset 0 1px #ffffff66;
 }
 
 .latest-books-shelf-edge {
@@ -135,12 +137,21 @@
 
 @media (max-width: 700px) {
   .latest-books-grid { --books-visible: 2.05; }
-  .latest-books-section .section-heading-row { align-items: center; }
 }
 
-@media (max-width: 420px) {
-  .latest-books-section .section-heading-row { flex-wrap: wrap; }
-  .latest-books-controls { margin-inline-start: auto; }
+@media (max-width: 767px) {
+  .latest-books-section .section-heading-row {
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .latest-books-section .section-heading-row h2 {
+    min-width: 0;
+    font-size: clamp(22px, 5.8vw, 30px);
+  }
+
+  .latest-books-controls button { width: 34px; height: 34px; }
 }
 
 .latest-book-action {

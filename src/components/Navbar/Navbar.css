@@ -325,3 +325,16 @@
 
 .home-masthead .navbar .register-btn:hover,
 .home-masthead .navbar .mobile-menu-dialog .register-btn:hover { background: #9c5235; }
+@media (max-width: 767px) {
+  .home-masthead .navbar {
+    width: 100%;
+    min-height: 71px;
+    padding-inline: clamp(18px, 5vw, 20px);
+  }
+
+  .home-masthead .navbar > .menu-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+  }
+}
