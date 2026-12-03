@@ -112,7 +112,7 @@ export function ShortReadsSection({ shortReads = [], isLoading, error }) {
       <div className="section-container">
         <div className="section-heading-row">
           <div>
-            <h2 id="home-short-reads-title">Short Reads</h2>
+            <h2 id="home-short-reads-title" className="home-section-title">Short <span>Reads</span></h2>
             <p>A quiet place for brief thoughts, reflections, and encouragement.</p>
           </div>
           <Link to="/short-reads" className="text-link">View all Short Reads <ArrowRight size={18} aria-hidden="true" /></Link>

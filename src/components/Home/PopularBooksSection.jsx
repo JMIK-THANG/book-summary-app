@@ -95,7 +95,7 @@ export const PopularBooksSection = ({ mostViewedBooks }) => {
     <section className="popular-section" aria-labelledby="most-read-title">
       <div className="section-container">
         <div className="popular-heading">
-          <h2 id="most-read-title">Most Read</h2>
+          <h2 id="most-read-title" className="home-section-title">Most <span>Read</span></h2>
         </div>
 
         <div

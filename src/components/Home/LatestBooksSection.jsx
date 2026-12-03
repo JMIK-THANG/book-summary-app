@@ -71,7 +71,7 @@ export const LatestBooksSection = ({ latestBooks }) => {
     <section className="latest-books-section" aria-labelledby="latest-books-title">
       <div className="section-container">
         <div className="section-heading-row">
-          <h2 id="latest-books-title">Freshly Summarized</h2>
+          <h2 id="latest-books-title" className="home-section-title">Freshly <span>Summarized</span></h2>
           {(!edges.start || !edges.end) && (
             <div className="latest-books-controls">
               <button type="button" aria-label="Previous book" aria-controls="latest-books-shelf"

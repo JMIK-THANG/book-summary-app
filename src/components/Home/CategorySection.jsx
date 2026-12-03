@@ -18,7 +18,7 @@ export default function CategorySection() {
     <section className="home-categories" aria-labelledby="home-categories-title">
       <div className="section-container">
         <div className="section-heading-row">
-          <h2 id="home-categories-title">Browse by Category</h2>
+          <h2 id="home-categories-title" className="home-section-title">Browse by <span>Category</span></h2>
         </div>
         <ul className="home-categories-list">
           {categoryLinks.map(({ name, to, icon: Icon }, index) => (
