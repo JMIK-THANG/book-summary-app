@@ -152,12 +152,7 @@
 }
 
 
-.home .popular-section { background: #dce6eb; }
-.home .popular-section .popular-heading { margin-bottom: clamp(20px, 3vw, 40px); }
-.home .popular-excerpt { line-height: 1.6; }
 
-.home .popular-book-row:nth-child(3n + 2) .popular-card-face { background: #f1e5d7; }
-.home .popular-book-row:nth-child(3n) .popular-card-face { background: #e7c5b2; }
 
 .home-categories {
   padding-block: clamp(52px, 7vw, 100px) clamp(88px, 14vw, 160px);

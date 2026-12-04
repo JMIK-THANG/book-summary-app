@@ -5,9 +5,20 @@ import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/
 import "./ShortReadsSection.css";
 
 const paperMotion = {
-  enter: (direction) => ({ x: direction * 44, opacity: 0 }),
-  settled: { x: 0, opacity: 1 },
-  exit: (direction) => ({ x: direction * -44, opacity: 0 }),
+  enter: (direction) => ({ x: direction * 14, rotate: direction * 1.6, opacity: .75, zIndex: 1 }),
+  settled: { x: 0, rotate: 0, opacity: 1, zIndex: 1 },
+  exit: (direction) => ({
+    x: [0, direction * -88, 0],
+    rotate: [0, direction * -7, direction * -2],
+    zIndex: [3, 3, 0, 0],
+    opacity: [1, 1, 0],
+    transition: {
+      duration: .45,
+      ease: "easeInOut",
+      times: [0, .5, 1],
+      zIndex: { times: [0, .49, .51, 1], ease: "linear" },
+    },
+  }),
 };
 
 function ArticleSheet({ article, direction, reducedMotion }) {
@@ -26,13 +37,13 @@ function ArticleSheet({ article, direction, reducedMotion }) {
       exit={reducedMotion ? undefined : "exit"}
       transition={reducedMotion
         ? { duration: 0 }
-        : { duration: .65, ease: [.42, 0, .58, 1] }}
+        : { duration: .45, ease: [.42, 0, .58, 1] }}
     >
-      <h3>{article.title}</h3>
-      {article.author && <p className="home-short-read-author">By {article.author}</p>}
-      {excerpt && <p className="home-short-read-excerpt">{excerpt}</p>}
-      <Link to={`/short-reads/${article.id}`} className="primary-button home-short-read-action">
-        Continue Reading <ArrowRight size={19} aria-hidden="true" />
+      <Link to={`/short-reads/${article.id}`} className="home-short-read-link" draggable={false}>
+        <h3>{article.title}</h3>
+        {article.author && <p className="home-short-read-author">By {article.author}</p>}
+        {excerpt && <p className="home-short-read-excerpt">{excerpt}</p>}
+        <span className="home-short-read-action">Continue reading <span aria-hidden="true">→</span></span>
       </Link>
     </motion.article>
   );
@@ -53,6 +64,7 @@ function ShortReadsCarousel({ articles }) {
 
   return (
     <div
+      className="home-short-reads-carousel"
       role="group"
       aria-roledescription="carousel"
       aria-label="Recent Short Reads"
@@ -67,6 +79,7 @@ function ShortReadsCarousel({ articles }) {
       <motion.div
         className="home-short-reads-stack"
         onPointerDown={() => { didSwipe.current = false; }}
+        onPanStart={() => { didSwipe.current = true; }}
         onPanEnd={count > 1 ? (_, { offset }) => {
           if (Math.abs(offset.x) < 40 || Math.abs(offset.x) <= Math.abs(offset.y)) return;
           didSwipe.current = true;
@@ -86,11 +99,26 @@ function ShortReadsCarousel({ articles }) {
         <button type="button" aria-label="Previous article" disabled={index === 0} onClick={() => step(-1)}>
           <ArrowLeft size={20} aria-hidden="true" />
         </button>
-        <span aria-live="polite" aria-atomic="true">{index + 1} / {count}</span>
         <button type="button" aria-label="Next article" disabled={index === count - 1} onClick={() => step(1)}>
           <ArrowRight size={20} aria-hidden="true" />
         </button>
       </div>
+      <div className="home-short-reads-dots" role="group" aria-label="Choose an article">
+        {articles.map((article, target) => (
+          <button
+            key={article.id}
+            type="button"
+            aria-label={`Article ${target + 1} of ${count}: ${article.title}`}
+            aria-current={target === index ? "true" : undefined}
+            onClick={() => setSlide((current) => target === current.index
+              ? current
+              : { index: target, direction: Math.sign(target - current.index) })}
+          />
+        ))}
+      </div>
+      <span className="home-short-reads-status" aria-live="polite" aria-atomic="true">
+        Article {index + 1} of {count}: {articles[index].title}
+      </span>
     </div>
   );
 }
@@ -100,16 +128,10 @@ export function ShortReadsSection({ shortReads = [], isLoading, error }) {
 
   return (
     <section className="home-short-reads" aria-labelledby="home-short-reads-title">
-      <svg className="home-short-reads-curves" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#FCDAC3" d="M930 0H1440V174C1250 165 1070 86 930 0ZM0 670C240 689 378 771 654 800H0Z" />
-        <path fill="#FFAA88" fillOpacity=".42" d="M1110 0H1440V174C1300 165 1184 92 1110 0ZM0 665C156 687 286 749 389 800H0Z" />
-      </svg>
-      <div className="section-container">
-        <div className="section-heading-row">
-          <div>
-            <h2 id="home-short-reads-title" className="home-section-title">Short <span>Reads</span></h2>
-            <p>A quiet place for brief thoughts, reflections, and encouragement.</p>
-          </div>
+      <div className="section-container home-short-reads-layout">
+        <div className="home-short-reads-intro">
+          <h2 id="home-short-reads-title" className="home-section-title">Short <span>Reads</span></h2>
+          <p>A quiet place for brief thoughts, reflections, and encouragement.</p>
         </div>
         {isLoading ? <p role="status">Loading Short Reads…</p>
           : error ? <p role="status">{error}</p>

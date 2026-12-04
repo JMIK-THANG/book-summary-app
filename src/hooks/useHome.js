@@ -8,7 +8,7 @@ export const useHome = (books = []) => {
   const mostViewedBooks = useMemo(() => {
     return [...books]
       .sort((a, b) => Number(b.views ?? 0) - Number(a.views ?? 0))
-      .slice(0, 3);
+      .slice(0, 6);
   }, [books]);
 
   const featuredBooks = useMemo(() => {

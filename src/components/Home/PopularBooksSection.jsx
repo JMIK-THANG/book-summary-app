@@ -1,159 +1,81 @@
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
+import { useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 import "./PopularBooksSection.css";
 
-const spreadAngles = [-3, 1, 4];
-const restingStack = [
-  { x: "33%", y: 12, rotate: -6 },
-  { x: "0%", y: 0, rotate: 0 },
-  { x: "-33%", y: 8, rotate: 8 },
-];
-const supportingStacks = [
-  [0, 24, -22],
-  [150, -52, -8],
-  [22, -24, 0],
-];
-
-const cardTransition = { type: "tween", duration: 0.72, ease: [0.42, 0, 0.28, 1] };
-const shelfTransition = { type: "tween", duration: 0.5, ease: "easeInOut" };
-const instant = { duration: 0 };
-const shelfQuery = "(max-width: 850px)";
-
-export const PopularBooksSection = ({ mostViewedBooks }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [hoveredIndex, setHoveredIndex] = useState(null);
-  const [candidateIndex, setCandidateIndex] = useState(null);
-  const [pointerInRow, setPointerInRow] = useState(false);
-  const [focusedIndex, setFocusedIndex] = useState(null);
-  const [isShelf, setIsShelf] = useState(() => window.matchMedia(shelfQuery).matches);
+export function PopularBooksSection({ mostViewedBooks = [] }) {
+  const trackRef = useRef(null);
   const reducedMotion = useReducedMotion();
-  const previewMotion = new URLSearchParams(window.location.search).get("motion") === "on";
-  const shouldAnimate = !reducedMotion || previewMotion;
-  const foregroundIndex = hoveredIndex ?? focusedIndex;
-  const hasThreeCards = mostViewedBooks?.length === 3;
-  const isStacked = hasThreeCards && foregroundIndex === null && !pointerInRow;
-  const hoverStack = hasThreeCards && foregroundIndex !== null
-    ? supportingStacks[foregroundIndex]
-    : null;
+  const count = mostViewedBooks.length;
+  const [edges, setEdges] = useState({ start: true, end: true });
 
   useEffect(() => {
-    const media = window.matchMedia(shelfQuery);
-    const update = () => setIsShelf(media.matches);
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
+    const track = trackRef.current;
+    if (!track) return;
 
-  useEffect(() => {
-    if (isShelf || candidateIndex === null || candidateIndex === hoveredIndex) return;
-    // Let the opening pose read before selecting a card under a stationary pointer.
-    const delay = hoveredIndex === null ? 720 : 180;
-    const timer = window.setTimeout(() => setHoveredIndex(candidateIndex), delay);
-    return () => window.clearTimeout(timer);
-  }, [candidateIndex, hoveredIndex, isShelf]);
-
-  const trackPointer = (event) => {
-    if (isShelf || event.pointerType === "touch") return;
-    setPointerInRow(true);
-    // Read the stationary links, which keep their bounds as each card face moves.
-    const index = Array.from(event.currentTarget.children).findIndex((slot) => {
-      const { left, right, top, bottom } = slot.getBoundingClientRect();
-      return event.clientX >= left && event.clientX < right
-        && event.clientY >= top && event.clientY < bottom;
-    });
-    setCandidateIndex(index === -1 ? null : index);
-  };
-
-  const resetPointer = () => {
-    setPointerInRow(false);
-    setCandidateIndex(null);
-    setHoveredIndex(null);
-  };
-
-  const updateActiveCard = (event) => {
-    const list = event.currentTarget;
-    const first = list.firstElementChild;
-    if (!first || list.scrollWidth <= list.clientWidth) return;
-
-    const cards = Array.from(list.children);
-    if (list.scrollWidth - list.clientWidth - list.scrollLeft <= 1) {
-      setActiveIndex(cards.length - 1);
-      return;
+    function update() {
+      const start = track.scrollLeft <= 1;
+      const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+      setEdges((previous) => previous.start === start && previous.end === end ? previous : { start, end });
     }
 
-    const nearest = cards.reduce((best, card, index) => {
-      const distance = Math.abs(card.offsetLeft - first.offsetLeft - list.scrollLeft);
-      return distance < best.distance ? { index, distance } : best;
-    }, { index: 0, distance: Infinity });
-    setActiveIndex(nearest.index);
-  };
+    const observer = new ResizeObserver(update);
+    observer.observe(track);
+    track.addEventListener("scroll", update, { passive: true });
+    return () => {
+      observer.disconnect();
+      track.removeEventListener("scroll", update);
+    };
+  }, [count]);
 
-  if (!mostViewedBooks || mostViewedBooks.length === 0) {
-    return null;
+  function move(direction) {
+    const track = trackRef.current;
+    const [first, second] = track.children;
+    if (!second) return;
+    track.scrollBy({
+      left: direction * (second.offsetLeft - first.offsetLeft),
+      behavior: reducedMotion ? "instant" : "smooth",
+    });
   }
+
+  if (!count) return null;
+
   return (
     <section className="popular-section" aria-labelledby="most-read-title">
       <div className="section-container">
         <div className="popular-heading">
-          <h2 id="most-read-title" className="home-section-title">Most <span>Read</span></h2>
+          <div>
+            <h2 id="most-read-title" className="home-section-title">Most <span>Read</span></h2>
+            <p>Readers’ favorite articles.</p>
+          </div>
+          <div className="latest-books-controls">
+            <button type="button" aria-label="Previous Most Read article" aria-controls="most-read-track"
+              disabled={edges.start} onClick={() => move(-1)}>
+              <ArrowLeft size={20} aria-hidden="true" />
+            </button>
+            <button type="button" aria-label="Next Most Read article" aria-controls="most-read-track"
+              disabled={edges.end} onClick={() => move(1)}>
+              <ArrowRight size={20} aria-hidden="true" />
+            </button>
+          </div>
         </div>
-
-        <div
-          className="popular-list"
-          onScroll={updateActiveCard}
-          onPointerEnter={trackPointer}
-          onPointerMove={trackPointer}
-          onPointerLeave={resetPointer}
-          onPointerCancel={resetPointer}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setFocusedIndex(null);
-          }}
-        >
-          {mostViewedBooks.map((book, index) => {
-            const foreground = index === (isStacked ? 1 : foregroundIndex);
-            const shelfActive = !shouldAnimate || activeIndex === index;
-            const pose = isStacked
-              ? restingStack[index]
-              : {
-                x: `${hoverStack?.[index] ?? 0}%`,
-                y: foreground ? -4 : hoverStack ? (index % 2 ? 9 : -6) : 0,
-                rotate: foreground ? 0 : spreadAngles[index],
-              };
-
-            return (
-              <Link
-                to={`/books/${book.id}`}
-                key={book.id}
-                className="popular-book-row"
-                data-foreground={foreground}
-                onFocus={(event) => {
-                  setFocusedIndex(event.currentTarget.matches(":focus-visible") ? index : null);
-                }}
-              >
-                <motion.div
-                  className="popular-card-face"
-                  initial={false}
-                  animate={isShelf ? {
-                    x: "0%",
-                    y: 0,
-                    rotate: shelfActive ? 0 : index % 2 ? -2 : 2,
-                    scale: shelfActive ? 1 : 0.96,
-                  } : { ...pose, scale: 1 }}
-                  transition={shouldAnimate ? (isShelf ? shelfTransition : cardTransition) : instant}
-                >
-                  <div className="popular-row-information">
-                    <h3>{book.title}</h3>
-                    {book.summary && <p className="popular-excerpt">{book.summary}</p>}
-                  </div>
-                  {book.author && (
-                    <p className="popular-author">By {String(book.author).replace(/^by\s+/i, "")}</p>
-                  )}
-                </motion.div>
+        <ul id="most-read-track" className="popular-list" ref={trackRef} data-lenis-prevent>
+          {mostViewedBooks.map((book) => (
+            <li key={book.id}>
+              <Link to={`/books/${book.id}`} className="popular-book-row">
+                <div className="popular-book-image" aria-hidden="true">
+                  {book.image ? <img src={book.image} alt="" loading="lazy" /> : <BookOpen />}
+                </div>
+                <div className="popular-book-copy">
+                  <h3>{book.title}</h3>
+                  {book.author && <p>By {String(book.author).replace(/^by\s+/i, "")}</p>}
+                </div>
               </Link>
-            );
-          })}
-        </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
-};
+}

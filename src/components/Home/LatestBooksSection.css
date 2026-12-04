@@ -141,7 +141,7 @@
     min-width: 0;
   }
 
-  .latest-books-controls button { width: 34px; height: 34px; }
+  .latest-books-section .latest-books-controls { display: none; }
 }
 
 .latest-book-action {

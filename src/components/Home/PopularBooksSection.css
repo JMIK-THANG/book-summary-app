@@ -1,110 +1,78 @@
-.popular-section {
-  padding: clamp(48px, 7vw, 92px) 0;
-  background: #fff;
+.home .popular-section {
+  padding-block: clamp(48px, 7vw, 92px);
+  background: #dce7eb;
 }
-.popular-section .popular-heading {
-  margin-bottom: clamp(12px, 3vw, 30px);
+
+.home .popular-section .popular-heading {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(20px, 3vw, 40px);
 }
 
 .popular-list {
+  --popular-gap: clamp(12px, 2vw, 24px);
+  --popular-visible: 3;
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  isolation: isolate;
-  padding: 28px clamp(14px, 4vw, 54px) 32px;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--popular-visible) - 1) * var(--popular-gap)) / var(--popular-visible));
+  gap: var(--popular-gap);
+  margin: 0 -5px;
+  padding: 5px 5px 9px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 5px;
+  scrollbar-width: none;
 }
 
+.popular-list li { min-width: 0; scroll-snap-align: start; }
+
 .popular-book-row {
-  position: relative;
   display: flex;
-  min-width: 0;
-  min-height: 20rem;
-  border-radius: 26px;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f6f3eb;
+  box-shadow: 0 2px 5px rgb(41 36 31 / 8%);
   color: var(--home-ink);
   text-decoration: none;
 }
-.popular-card-face {
+
+.popular-book-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f6f3eb;
+}
+
+.popular-book-image img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+
+.popular-book-copy {
   display: flex;
   flex: 1;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  min-width: 0;
-  padding: clamp(20px, 2.7vw, 32px);
-  border-radius: inherit;
-  background: #f4dbca;
-}
-.popular-book-row:nth-child(3n + 2) .popular-card-face {
-  background: #ead9e9;
-}
-.popular-book-row:nth-child(3n) .popular-card-face {
-  background: #dbe7ed;
+  gap: 12px;
+  padding: clamp(14px, 2vw, 24px);
+  overflow-wrap: anywhere;
 }
 
-.popular-row-information h3 {
+.popular-book-copy h3 {
   margin: 0;
-  font-size: clamp(1.1rem, 2vw, 1.55rem);
-  line-height: 1.18;
-  overflow-wrap: anywhere;
-}
-.popular-excerpt {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 6;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-  margin-top: 10px;
-  line-height: 1.5;
-}
-.popular-author {
-  margin-top: auto;
-  padding-top: 12px;
-  font-size: 0.95rem;
-  font-style: italic;
+  font: 700 clamp(1.125rem, 2.3vw, 1.6rem)/1.15 Georgia, "Times New Roman", serif;
 }
 
-@media (min-width: 851px) {
-  .popular-list {
-    gap: clamp(24px, 3vw, 40px);
-  }
-  /* The parent tracks hover. Clicks follow each visible face. */
-  .popular-book-row {
-    pointer-events: none;
-  }
-  .popular-card-face {
-    pointer-events: auto;
-  }
-  .popular-book-row[data-foreground="true"] {
-    z-index: 1;
-  }
-  .popular-book-row:focus-visible {
-    z-index: 2;
-  }
+.popular-book-copy p { margin: auto 0 0; font-style: italic; }
+
+@media (max-width: 900px) {
+  .popular-list { --popular-visible: 2.2; }
 }
 
-@media (max-width: 850px) {
-  .popular-list {
-    position: relative;
-    display: flex;
-    gap: 20px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    padding: 16px 10px 22px;
-    scroll-padding-inline: 10px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .popular-list::-webkit-scrollbar {
-    display: none;
-  }
-  .popular-book-row {
-    flex: 0 0 min(82%, 28rem);
-    min-height: 19rem;
-    scroll-snap-align: start;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .popular-list {
-    scroll-snap-type: x proximity;
-  }
+@media (max-width: 560px) {
+  .popular-list { --popular-visible: 1.24; }
 }
