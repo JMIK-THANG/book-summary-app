@@ -4,6 +4,8 @@ import "./AddBookModal.css";
 const AddBookModal = ({ onClose, addBook }) => {
   const [formData, setFormData] = useState({
     title: "",
+    falam_title: "",
+    summarizer: "",
     author: "",
     image: "null",
     summary: "",
@@ -51,12 +53,28 @@ const AddBookModal = ({ onClose, addBook }) => {
           <input
             type="text"
             name="title"
-            placeholder="Book title"
+            placeholder="Original book title"
             value={formData.title}
             onChange={handleChange}
             required
           />
 
+          <input
+            type="text"
+            name="falam_title"
+            aria-label="Falam summary title (optional)"
+            placeholder="Falam summary title (optional)"
+            value={formData.falam_title}
+            onChange={handleChange}
+          />
+          <input
+            type="text"
+            name="summarizer"
+            aria-label="Summarizer (optional)"
+            placeholder="Summarizer (optional)"
+            value={formData.summarizer}
+            onChange={handleChange}
+          />
           <input
             type="text"
             name="author"

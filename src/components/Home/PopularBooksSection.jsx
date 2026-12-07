@@ -37,7 +37,8 @@ export function PopularBooksSection({ mostViewedBooks = [] }) {
                   </div>
 
                   <div className="popular-book-copy">
-                    <h3>{book.title}</h3>
+                    <h3>{book.falam_title || book.title}</h3>
+                    {book.falam_title && <p>Original title: <cite>{book.title}</cite></p>}
 
                     {book.author && (
                       <p className="popular-book-author">

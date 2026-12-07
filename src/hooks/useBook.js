@@ -38,6 +38,8 @@ const useBook = () => {
     const formData = new FormData();
 
     formData.append("title", newBook.title);
+    formData.append("falam_title", newBook.falam_title ?? "");
+    formData.append("summarizer", newBook.summarizer ?? "");
     formData.append("author", newBook.author);
     formData.append("summary", newBook.summary);
     formData.append("category", newBook.category);
@@ -102,6 +104,8 @@ const useBook = () => {
       const formData = new FormData();
 
       formData.append("title", updatedBook.title);
+      formData.append("falam_title", updatedBook.falam_title ?? "");
+      formData.append("summarizer", updatedBook.summarizer ?? "");
       formData.append("author", updatedBook.author);
       formData.append("summary", updatedBook.summary);
       formData.append("category", updatedBook.category);

@@ -47,6 +47,7 @@ const Library = ({ books = [], isLoading = false }) => {
       const matchesSearch =
         !normalizedSearch ||
         title.includes(normalizedSearch) ||
+        normalizeText(book.falam_title).includes(normalizedSearch) ||
         author.includes(normalizedSearch);
 
       const matchesAuthor =

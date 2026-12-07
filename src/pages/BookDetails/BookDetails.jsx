@@ -182,9 +182,11 @@ const BookDetails = ({
               {book.category || "Book summary"}
             </p>
 
-            <h1>{book.title}</h1>
+            <h1>{book.falam_title || book.title}</h1>
+            {book.falam_title && <p>Original title: <cite>{book.title}</cite></p>}
 
             <p className="book-author">By {book.author || "Unknown author"}</p>
+            {book.summarizer && <p>Summarized by {book.summarizer}</p>}
 
             <div className="book-meta">
               <span><Eye size={17} aria-hidden="true" /> {Number(book.views ?? 0)} views</span>
