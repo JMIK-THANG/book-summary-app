@@ -1,4 +1,3 @@
-.home { --home-shelf-paper: #f8f5ed; }
 :root {
   --home-ink: #211714;
   --home-muted: #6f5b52;
@@ -12,14 +11,16 @@
 }
 
 .home {
-  --home-action: #29221f;
-  --home-action-hover: #43352e;
+  --home-shelf-paper: #f7f2e9;
+  --home-editorial-peach: #f2d8c5;
+  --home-action: #91452e;
+  --home-action-hover: #783824;
   width: 100%;
   min-height: 100vh;
   margin-left: 0;
   overflow: hidden;
   color: var(--home-ink);
-  background: var(--home-white);
+  background: var(--home-shelf-paper);
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -28,17 +29,7 @@
   margin: 0 auto;
 }
 
-.section-label {
-  margin: 0 0 12px;
-  color: var(--home-terracotta);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.section-heading-row,
-.popular-heading {
+.section-heading-row {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -46,9 +37,7 @@
   margin-bottom: 48px;
 }
 
-.section-heading-row h2,
-.popular-heading h2,
-.home-cta h2 {
+.section-heading-row h2 {
   max-width: 760px;
   margin: 0;
   font-size: clamp(2.4rem, 4vw, 4rem);
@@ -76,8 +65,7 @@
 }
 
 
-.section-heading-row > div > p:last-child,
-.popular-heading > div > p:last-child {
+.section-heading-row > div > p:last-child {
   max-width: 600px;
   margin: 16px 0 0;
   color: var(--home-muted);
@@ -108,7 +96,7 @@
 .primary-button:hover { color: var(--home-white); background: var(--home-terracotta-dark); }
 
 .home .primary-button {
-  color: var(--home-white);
+  color: var(--home-shelf-paper);
   background: var(--home-action);
   border-color: var(--home-action);
 }
@@ -137,11 +125,8 @@
 
 @media (max-width: 760px) {
   .section-container { width: min(100% - 32px, 1240px); }
-  .section-heading-row,
-  .popular-heading { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 32px; }
-  .section-heading-row h2,
-  .popular-heading h2,
-  .home-cta h2 { font-size: clamp(2rem, 11vw, 3rem); }
+  .section-heading-row { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 32px; }
+  .section-heading-row h2 { font-size: clamp(2rem, 11vw, 3rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

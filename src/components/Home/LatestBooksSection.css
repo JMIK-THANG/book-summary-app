@@ -117,9 +117,6 @@
   width: fit-content;
   margin: clamp(24px, 4vw, 44px) auto 0;
   border-radius: 8px;
-  background: #29241f;
-  border-color: #29241f;
-  color: white;
 }
 
 @media (max-width: 1050px) {

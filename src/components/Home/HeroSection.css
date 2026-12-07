@@ -47,13 +47,8 @@
   margin-top: 26px;
   min-height: 50px;
   padding-inline: 24px;
-  border-color: var(--masthead-ink);
   border-radius: 8px;
-  background: var(--masthead-ink);
-  color: var(--masthead-paper);
 }
-
-.home .hero .hero-explore:hover { background: #44382f; }
 
 @media (max-width: 900px) {
   .hero {
@@ -123,11 +118,7 @@
     margin-top: 18px;
     min-height: 46px;
     padding-inline: 22px;
-    background: #352113;
-    border-color: #352113;
   }
-
-  .home .hero .hero-explore:hover { background: #49301f; }
 
   .hero-mobile-photo {
     display: block;

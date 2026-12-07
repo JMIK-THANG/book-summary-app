@@ -79,9 +79,14 @@ function ShortReadsCarousel({ articles }) {
       <motion.div
         className="home-short-reads-stack"
         onPointerDown={() => { didSwipe.current = false; }}
-        onPanStart={() => { didSwipe.current = true; }}
-        onPanEnd={count > 1 ? (_, { offset }) => {
-          if (Math.abs(offset.x) < 40 || Math.abs(offset.x) <= Math.abs(offset.y)) return;
+        onPan={(_, { offset }) => {
+          if (Math.abs(offset.x) >= 10 && Math.abs(offset.x) > Math.abs(offset.y)) {
+            didSwipe.current = true;
+          }
+        }}
+        onPanEnd={count > 1 ? (event, { offset }) => {
+          const threshold = event.pointerType === "touch" ? 28 : 40;
+          if (event.type === "pointercancel" || Math.abs(offset.x) < threshold || Math.abs(offset.x) <= Math.abs(offset.y)) return;
           didSwipe.current = true;
           step(offset.x < 0 ? 1 : -1);
         } : undefined}

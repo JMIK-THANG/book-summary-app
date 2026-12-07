@@ -28,8 +28,6 @@
   grid-area: view;
   align-self: start;
   justify-self: start;
-  background: #29241f;
-  border-color: #29241f;
   border-radius: 8px;
 }
 
@@ -167,7 +165,9 @@
   }
 
   .home-short-reads-intro p { max-width: none; }
-  .home-short-reads-controls { display: none; }
-  .home-short-reads-dots { margin-top: 20px; }
+  .home-short-reads-controls { gap: 16px; }
+  .home-short-reads-controls button { width: 44px; height: 44px; }
+  .home-short-reads-dots { gap: 0; }
+  .home-short-reads-dots button { width: 44px; height: 44px; }
   .home .home-short-reads-view-all { justify-self: center; }
 }
