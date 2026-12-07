@@ -1,6 +1,7 @@
 import { Link, useLocation, useParams } from "react-router-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BookOpen, Eye, MessageCircle } from "lucide-react";
+import { getFalamBookTitle } from "../../data/bookTitles";
 import "./BookDetails.css";
 
 const BookDetails = ({
@@ -168,6 +169,8 @@ const BookDetails = ({
     );
   }
 
+  const falamTitle = getFalamBookTitle(book);
+
   return (
     <main className="book-details-page book-reading-page">
       <div className="book-details-container">
@@ -182,8 +185,8 @@ const BookDetails = ({
               {book.category || "Book summary"}
             </p>
 
-            <h1>{book.falam_title || book.title}</h1>
-            {book.falam_title && <p>Original title: <cite>{book.title}</cite></p>}
+            <h1>{falamTitle || book.title}</h1>
+            {falamTitle && <p>Original title: <cite>{book.title}</cite></p>}
 
             <p className="book-author">By {book.author || "Unknown author"}</p>
             {book.summarizer && <p>Summarized by {book.summarizer}</p>}

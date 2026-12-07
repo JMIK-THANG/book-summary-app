@@ -1,5 +1,6 @@
 import { BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
+import { getFalamBookTitle } from "../../data/bookTitles";
 import "./PopularBooksSection.css";
 
 export function PopularBooksSection({ mostViewedBooks = [] }) {
@@ -19,6 +20,7 @@ export function PopularBooksSection({ mostViewedBooks = [] }) {
 
         <ul id="most-read-track" className="popular-list">
           {mostViewedBooks.map((book) => {
+            const falamTitle = getFalamBookTitle(book);
             const summary = String(book.description ?? "").trim() || String(book.summary ?? "").trim();
             const excerpt = summary.length > 220 ? `${summary.slice(0, 220).replace(/\s+\S*$/, "")}…` : summary;
 
@@ -37,8 +39,8 @@ export function PopularBooksSection({ mostViewedBooks = [] }) {
                   </div>
 
                   <div className="popular-book-copy">
-                    <h3>{book.falam_title || book.title}</h3>
-                    {book.falam_title && <p>Original title: <cite>{book.title}</cite></p>}
+                    <h3>{falamTitle || book.title}</h3>
+                    {falamTitle && <p>Original title: <cite>{book.title}</cite></p>}
 
                     {book.author && (
                       <p className="popular-book-author">

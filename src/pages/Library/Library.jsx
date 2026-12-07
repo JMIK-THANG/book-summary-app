@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { categories } from "../../data/categories";
+import { getFalamBookTitle } from "../../data/bookTitles";
 import "./Library.css";
 
 const BOOKS_PER_PAGE = 10;
@@ -47,7 +48,7 @@ const Library = ({ books = [], isLoading = false }) => {
       const matchesSearch =
         !normalizedSearch ||
         title.includes(normalizedSearch) ||
-        normalizeText(book.falam_title).includes(normalizedSearch) ||
+        normalizeText(getFalamBookTitle(book)).includes(normalizedSearch) ||
         author.includes(normalizedSearch);
 
       const matchesAuthor =
