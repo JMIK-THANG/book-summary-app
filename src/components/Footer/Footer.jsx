@@ -1,7 +1,7 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { editorialEntrance } from "../Home/editorialMotion";
-import bookStack from "../../assets/footer-book-stack.jpg";
+import { BookOpen, Send } from "lucide-react";
 import "./Footer.css";
 
 const Footer = ({ booksLoading }) => {
@@ -23,16 +23,30 @@ const Footer = ({ booksLoading }) => {
             <Link to="/" className="footer-logo" onClick={scrollHomeToTop} aria-label="1989 home">
               19<span>89</span>
             </Link>
+            <div className="footer-brand-mark" aria-hidden="true"><BookOpen size={38} strokeWidth={1.5} /></div>
             <p className="footer-tagline">Big ideas from books, made simple.</p>
           </div>
-          <nav className="footer-navigation" aria-label="Footer navigation">
+          <nav className="footer-navigation" aria-labelledby="footer-explore-title">
+            <h2 id="footer-explore-title">Explore</h2>
             <NavLink to="/" end onClick={scrollHomeToTop}>Home</NavLink>
             <NavLink to="/library">Library</NavLink>
             <NavLink to="/short-reads">Short Reads</NavLink>
             <NavLink to="/about">About</NavLink>
           </nav>
-          <img className="footer-photo" src={bookStack} alt="" width="1000" height="667" loading="lazy" />
+          <section className="footer-newsletter" aria-labelledby="footer-newsletter-title">
+            <h2 id="footer-newsletter-title">Stay in Touch</h2>
+            <p>Get new summaries and reading ideas in your inbox.</p>
+            <div className="footer-newsletter-input">
+              <input type="email" aria-label="Email address" placeholder="Enter your email" disabled />
+              <button type="button" aria-label="Subscribe" disabled><Send size={23} aria-hidden="true" /></button>
+            </div>
+            <p className="footer-newsletter-status">Newsletter sign-up is currently unavailable.</p>
+          </section>
         </div>
+        <svg className="footer-waves" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 38C154 0 234 51 342 44S481 37 564 52 744 80 837 60 1021 18 1134 35 1306-22 1440 12V80H0Z" />
+          <path d="M0 80C137 62 212 48 335 68S514 96 671 89 863 89 1000 65 1190 25 1320 46L1440 66V80Z" />
+        </svg>
       </div>
       <div className="footer-bottom">
         <div className="footer-container footer-bottom-content">
