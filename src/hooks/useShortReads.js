@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 
+function shortReadBody({ title, author, content, image }) {
+  const body = new FormData();
+  body.append("title", title);
+  body.append("author", author);
+  body.append("content", content);
+  if (image) body.append("image", image);
+  return body;
+}
+
 const useShortReads = (backendUrl) => {
   const [shortReads, setShortReads] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -45,7 +54,6 @@ const useShortReads = (backendUrl) => {
       const response = await fetch(`${backendUrl}${path}`, {
         ...options,
         headers: {
-          "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
       });
@@ -71,7 +79,7 @@ const useShortReads = (backendUrl) => {
   const addShortRead = async (formData) => {
     const result = await sendRequest("/short-reads", {
       method: "POST",
-      body: JSON.stringify(formData),
+      body: shortReadBody(formData),
     });
 
     if (result.success) {
@@ -84,7 +92,7 @@ const useShortReads = (backendUrl) => {
   const editShortRead = async (id, formData) => {
     const result = await sendRequest(`/short-reads/${id}`, {
       method: "PUT",
-      body: JSON.stringify(formData),
+      body: shortReadBody(formData),
     });
 
     if (result.success) {

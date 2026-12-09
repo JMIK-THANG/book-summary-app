@@ -44,7 +44,8 @@ export function ShortReadsSection({ shortReads = [], isLoading, error, booksLoad
       key={ready}
       className="home-short-reads"
       aria-labelledby="home-short-reads-title"
-      {...editorialEntrance(reducedMotion || !ready, 0, 32)}
+      {...editorialEntrance(reducedMotion || !ready, 0, 28)}
+      viewport={{ once: true, amount: "some", margin: "0px 0px -48px 0px" }}
     >
       <div className="section-container">
         <h2 id="home-short-reads-title" className="home-section-title">Short <span>Reads</span></h2>

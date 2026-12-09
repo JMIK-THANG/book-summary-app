@@ -8,6 +8,7 @@ const ShortReadModal = ({ shortRead, onClose, onSave }) => {
     content: shortRead?.content || "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [image, setImage] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
 
   const handleChange = (event) => {
@@ -24,6 +25,7 @@ const ShortReadModal = ({ shortRead, onClose, onSave }) => {
       title: formData.title.trim(),
       author: formData.author.trim(),
       content: formData.content.trim(),
+      image,
     });
 
     setIsSubmitting(false);
@@ -70,6 +72,17 @@ const ShortReadModal = ({ shortRead, onClose, onSave }) => {
             placeholder="Author (optional)"
             value={formData.author}
             onChange={handleChange}
+          />
+
+          <label htmlFor="short-read-image">
+            {shortRead?.image ? "Replace current image (optional)" : "Article image (optional)"}
+          </label>
+          <input
+            id="short-read-image"
+            type="file"
+            accept=".jpg,.jpeg,.png,.webp"
+            onChange={(event) => setImage(event.target.files[0] ?? null)}
+            disabled={isSubmitting}
           />
 
           <textarea
