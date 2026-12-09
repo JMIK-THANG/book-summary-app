@@ -189,23 +189,3 @@
   .home-categories-list a { transition: none; }
 }
 
-.home + .footer {
-  --footer-ink: #29221f;
-  --footer-paper: #29221f;
-  --footer-accent: #e6a38a;
-  color: #fff4e6;
-  border-top-color: #29221f;
-}
-
-.home + .footer .footer-bottom {
-  color: #fff4e6;
-  border-top: 1px solid #5c4c43;
-}
-
-.home + .footer .footer-intro { grid-template-columns: minmax(0, 1fr) auto; }
-.home + .footer .footer-photo { display: none; }
-
-@media (max-width: 650px) {
-  .home + .footer .footer-intro { grid-template-columns: minmax(0, 1fr); }
-}
-
