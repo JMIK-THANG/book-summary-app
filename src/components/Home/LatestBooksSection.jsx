@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
-import { useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import { editorialEntrance } from "./editorialMotion";
 import { Link } from "react-router-dom";
 import { getCoverColor } from "./coverColor";
 import "./LatestBooksSection.css";
 
-function ShelfBook({ book }) {
+function ShelfBook({ book, index, reducedMotion }) {
   const [coverColor, setCoverColor] = useState(null);
   useEffect(() => {
     if (!book.image) return;
@@ -17,7 +18,7 @@ function ShelfBook({ book }) {
   }, [book.image]);
 
   return (
-    <li className="latest-book-slot">
+    <motion.li className="latest-book-slot" {...editorialEntrance(reducedMotion, index * 0.04)}>
       <Link to={`/books/${book.id}`} className="latest-book-card" aria-label={book.title || "View book details"}
         style={{ "--book-color": coverColor ?? undefined }}
       >
@@ -28,7 +29,7 @@ function ShelfBook({ book }) {
         </div>
         <span className="latest-book-action" aria-hidden="true">Read summary</span>
       </Link>
-    </li>
+    </motion.li>
   );
 }
 
@@ -87,8 +88,8 @@ export const LatestBooksSection = ({ latestBooks }) => {
         </div>
 
         <ul className="latest-books-grid" id="latest-books-shelf" ref={shelfRef} data-lenis-prevent>
-          {latestBooks.map((book) => (
-            <ShelfBook key={book.id + ":" + book.image} book={book} />
+          {latestBooks.map((book, index) => (
+            <ShelfBook key={book.id + ":" + book.image} book={book} index={index} reducedMotion={reducedMotion} />
           ))}
         </ul>
 

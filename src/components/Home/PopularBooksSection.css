@@ -36,6 +36,17 @@
   color: inherit;
 }
 
+.popular-book-image,
+.popular-book-copy {
+  transform: translateX(calc(var(--popular-reveal-offset, 0) * var(--popular-reveal-x)));
+}
+
+.popular-book-image,
+.popular-list li:nth-child(even) .popular-book-copy { --popular-reveal-x: -42px; }
+
+.popular-book-copy,
+.popular-list li:nth-child(even) .popular-book-image { --popular-reveal-x: 42px; }
+
 /* Book image */
 
 .popular-book-image {
@@ -108,6 +119,11 @@
 /* Mobile */
 
 @media (max-width: 768px) {
+  .popular-book-image,
+  .popular-book-copy {
+    transform: translateY(calc(var(--popular-reveal-offset, 0) * 28px));
+  }
+
   .popular-book-row {
     grid-template-columns: 1fr;
   }

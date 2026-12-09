@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
+import { editorialEntrance } from "./editorialMotion";
 import "./ShortReadsSection.css";
 
 const paperMotion = {
@@ -128,11 +129,15 @@ function ShortReadsCarousel({ articles }) {
   );
 }
 
-export function ShortReadsSection({ shortReads = [], isLoading, error }) {
+export function ShortReadsSection({ shortReads = [], isLoading, error, booksLoading }) {
   const articles = shortReads.slice(0, 5);
+  const reducedMotion = useReducedMotion();
+  const ready = !isLoading && !booksLoading;
 
   return (
-    <section className="home-short-reads" aria-labelledby="home-short-reads-title">
+    <motion.section key={ready} className="home-short-reads" aria-labelledby="home-short-reads-title"
+      {...editorialEntrance(reducedMotion || !ready, 0, 32)}
+    >
       <div className="section-container home-short-reads-layout">
         <div className="home-short-reads-intro">
           <h2 id="home-short-reads-title" className="home-section-title">Short <span>Reads</span></h2>
@@ -146,6 +151,6 @@ export function ShortReadsSection({ shortReads = [], isLoading, error }) {
           View all Short Reads <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>
-    </section>
+    </motion.section>
   );
 }

@@ -12,17 +12,19 @@ const categoryLinks = [
   { name: "All Books", icon: BookOpen, to: "/library" },
 ];
 
-export default function CategorySection() {
+export default function CategorySection({ contentLoading }) {
   const reducedMotion = useReducedMotion();
   return (
-    <section className="home-categories" aria-labelledby="home-categories-title">
+    <motion.section key={!contentLoading} className="home-categories" aria-labelledby="home-categories-title"
+      {...editorialEntrance(reducedMotion || contentLoading, 0, 28)}
+    >
       <div className="section-container">
         <div className="section-heading-row">
           <h2 id="home-categories-title" className="home-section-title">Browse by <span>Category</span></h2>
         </div>
         <ul className="home-categories-list">
-          {categoryLinks.map(({ name, to, icon: Icon }, index) => (
-            <motion.li key={to} {...editorialEntrance(index, reducedMotion)}>
+          {categoryLinks.map(({ name, to, icon: Icon }) => (
+            <motion.li key={to} whileHover={reducedMotion ? undefined : "hover"}>
               <MotionLink to={to} variants={editorialCardMotion}>
                 <Icon size={30} strokeWidth={1.75} aria-hidden="true" />
                 <span>{name}</span>
@@ -32,6 +34,6 @@ export default function CategorySection() {
           ))}
         </ul>
       </div>
-    </section>
+    </motion.section>
   );
 }

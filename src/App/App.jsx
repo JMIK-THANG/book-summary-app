@@ -75,6 +75,7 @@ function App() {
         <Route path="/" element={
           <Home
             books={books}
+            booksLoading={isLoading}
             navigation={navigation}
             shortReads={shortReads}
             shortReadsLoading={shortReadsLoading}
@@ -156,7 +157,7 @@ function App() {
           }
         />
       </Routes>
-      <Footer />
+      <Footer booksLoading={isLoading} />
     </>
   );
 }

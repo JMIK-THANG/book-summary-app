@@ -1,9 +1,20 @@
 import { BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
 import { getFalamBookTitle } from "../../data/bookTitles";
 import "./PopularBooksSection.css";
 
+const splitReveal = {
+  hidden: { opacity: 0.2, "--popular-reveal-offset": 1 },
+  visible: (delay) => ({
+    opacity: 1,
+    "--popular-reveal-offset": 0,
+    transition: { duration: 0.7, delay, ease: "easeOut" },
+  }),
+};
+
 export function PopularBooksSection({ mostViewedBooks = [] }) {
+  const reducedMotion = useReducedMotion();
   if (!mostViewedBooks.length) return null;
 
   return (
@@ -25,20 +36,24 @@ export function PopularBooksSection({ mostViewedBooks = [] }) {
             const excerpt = summary.length > 220 ? `${summary.slice(0, 220).replace(/\s+\S*$/, "")}…` : summary;
 
             return (
-              <li key={book.id}>
+              <motion.li key={book.id}
+                initial={reducedMotion ? false : "hidden"}
+                whileInView={reducedMotion ? undefined : "visible"}
+                viewport={{ once: true, amount: 0.18 }}
+              >
                 <Link
                   to={`/books/${book.id}`}
                   className="popular-book-row"
                 >
-                  <div className="popular-book-image" aria-hidden="true">
+                  <motion.div className="popular-book-image" variants={splitReveal} custom={0} aria-hidden="true">
                     {book.image ? (
                       <img src={book.image} alt="" loading="lazy" />
                     ) : (
                       <BookOpen />
                     )}
-                  </div>
+                  </motion.div>
 
-                  <div className="popular-book-copy">
+                  <motion.div className="popular-book-copy" variants={splitReveal} custom={0.08}>
                     <h3>{falamTitle || book.title}</h3>
                     {falamTitle && <p>Original title: <cite>{book.title}</cite></p>}
 
@@ -53,9 +68,9 @@ export function PopularBooksSection({ mostViewedBooks = [] }) {
                     <span className="popular-book-action">
                       Read summary →
                     </span>
-                  </div>
+                  </motion.div>
                 </Link>
-              </li>
+              </motion.li>
             );
           })}
         </ul>

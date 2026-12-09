@@ -1,8 +1,13 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
+import { editorialEntrance } from "../Home/editorialMotion";
 import bookStack from "../../assets/footer-book-stack.jpg";
 import "./Footer.css";
 
-const Footer = () => {
+const Footer = ({ booksLoading }) => {
+  const { pathname } = useLocation();
+  const reducedMotion = useReducedMotion();
+  const animateFooter = pathname === "/" && !reducedMotion && !booksLoading;
   const currentYear = new Date().getFullYear();
 
   const scrollHomeToTop = () => {
@@ -11,7 +16,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="footer">
+    <motion.footer key={animateFooter} className="footer" {...editorialEntrance(!animateFooter, 0, 28)}>
       <div className="footer-main">
         <div className="footer-container footer-intro">
           <div className="footer-brand">
@@ -40,7 +45,7 @@ const Footer = () => {
           </p>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 };
 

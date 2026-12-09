@@ -6,15 +6,15 @@ import { ShortReadsSection } from "../../components/Home/ShortReadsSection";
 import { useHome } from "../../hooks/useHome";
 import "./Home.css";
 
-const Home = ({ books = [], navigation, shortReads, shortReadsLoading, shortReadsError }) => {
+const Home = ({ books = [], booksLoading, navigation, shortReads, shortReadsLoading, shortReadsError }) => {
   const { latestBooks, mostViewedBooks } = useHome(books);
   return (
     <main className="home">
       <HeroSection navigation={navigation} />
       <LatestBooksSection latestBooks={latestBooks} />
       <PopularBooksSection mostViewedBooks={mostViewedBooks} />
-      <ShortReadsSection shortReads={shortReads} isLoading={shortReadsLoading} error={shortReadsError} />
-      <CategorySection />
+      <ShortReadsSection shortReads={shortReads} isLoading={shortReadsLoading} error={shortReadsError} booksLoading={booksLoading} />
+      <CategorySection contentLoading={booksLoading || shortReadsLoading} />
     </main>
   );
 };
