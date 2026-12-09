@@ -33,7 +33,15 @@ export function PopularBooksSection({ mostViewedBooks = [] }) {
           {mostViewedBooks.map((book) => {
             const falamTitle = getFalamBookTitle(book);
             const author = book.author?.trim().replace(/^by\s+/i, "");
-            const summary = String(book.description ?? "").trim() || String(book.summary ?? "").trim();
+            const summary = [book.description, book.summary].map((value) => {
+              const text = String(value ?? "").trim();
+              const repeatedTitle = [falamTitle, book.title?.trim()].find((title) => {
+                if (!title || !text.toLowerCase().startsWith(title.toLowerCase())) return false;
+                const next = text.charAt(title.length);
+                return !next || /[\s:.,;!?–—-]/.test(next);
+              });
+              return repeatedTitle ? text.slice(repeatedTitle.length).replace(/^[\s:.,;!?–—-]+/, "") : text;
+            }).find(Boolean) || "";
             const excerpt = summary.length > 220 ? `${summary.slice(0, 220).replace(/\s+\S*$/, "")}…` : summary;
 
             return (

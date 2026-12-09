@@ -124,7 +124,7 @@
 }
 
 @media (max-width: 700px) {
-  .latest-books-grid { --books-visible: 2.05; }
+  .latest-books-grid { --books-visible: 2.24; }
 }
 
 @media (max-width: 767px) {
