@@ -1,9 +1,11 @@
 import { ArrowRight, BookOpen } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getFalamBookTitle } from "../../data/bookTitles";
 import "./FeaturedBookSection.css";
 
 export function FeaturedBookSection({ books }) {
+  const [previewBookId, setPreviewBookId] = useState(null);
   const book = books.find(({ title, summary }) => (
     title?.trim().toLowerCase() === "how to know a person" && summary?.trim()
   )) ?? books.find(({ summary }) => summary?.trim());
@@ -15,38 +17,46 @@ export function FeaturedBookSection({ books }) {
   if ([falamTitle, book.title].some((title) => title && lines[0].trim().toLowerCase() === title.trim().toLowerCase())) {
     lines.shift();
   }
-  const words = lines.join(" ").trim().split(/\s+/).filter(Boolean);
-  const opening = words.slice(0, 38).join(" ");
-  const preview = words.slice(38, 82).join(" ");
+  const body = lines.join("\n").trim();
+  const words = Array.from(body.matchAll(/\S+/g));
+  const expanded = previewBookId === book.id;
+  const limit = expanded ? 82 : 38;
+  const cut = words[limit]?.index;
+  const excerpt = body.slice(0, cut).trimEnd();
+  const paragraphs = excerpt.split(/\n\s*\n/);
 
   return (
     <section className="home-featured-book" aria-labelledby="home-featured-book-title">
       <div className="section-container">
-        <p className="home-featured-book-label">Start with One Book</p>
+        <p className="home-featured-book-label">Cabu pakhat in thawk aw</p>
         <div className="home-featured-book-grid">
           <header className="home-featured-book-heading">
             <h2 id="home-featured-book-title" className="home-section-title">{falamTitle || book.title}</h2>
-            {(falamTitle || book.author) && (
-              <p>
-                {falamTitle && <cite>{book.title}</cite>}
-                {falamTitle && book.author && <span aria-hidden="true"> · </span>}
-                {book.author}
-              </p>
-            )}
           </header>
           <div className="home-featured-book-cover" aria-hidden="true">
             {book.image ? <img src={book.image} alt="" loading="lazy" /> : <BookOpen size={48} />}
           </div>
           <div className="home-featured-book-copy">
-            {opening && <p>{opening}{preview && "…"}</p>}
-            {preview && (
-              <details>
-                <summary>Read preview</summary>
-                <p>{preview}{words.length > 82 && "…"}</p>
-              </details>
+            <div id="home-featured-book-excerpt" className="home-featured-book-excerpt">
+              {excerpt && paragraphs.map((paragraph, index) => (
+                <p key={index}>
+                  {paragraph}{cut !== undefined && index === paragraphs.length - 1 && "…"}
+                </p>
+              ))}
+            </div>
+            {words.length > 38 && (
+              <button
+                type="button"
+                className="home-featured-book-preview"
+                aria-expanded={expanded}
+                aria-controls="home-featured-book-excerpt"
+                onClick={() => setPreviewBookId(expanded ? null : book.id)}
+              >
+                {expanded ? "Hide preview" : "Preview"}
+              </button>
             )}
             <Link to={`/books/${book.id}`} className="primary-button home-featured-book-action">
-              Read full summary <ArrowRight size={18} aria-hidden="true" />
+              Full summary <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </div>

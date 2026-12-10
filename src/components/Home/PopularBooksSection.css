@@ -128,8 +128,6 @@
   margin: 8px 0 0;
 }
 
-.popular-book-meta-dot { color: var(--popular-accent); }
-
 .popular-book-description {
   color: var(--popular-muted);
   font-size: 16px;

@@ -23,7 +23,6 @@
 }
 
 .home-featured-book-heading { grid-area: heading; }
-.home-featured-book-heading p { margin: 12px 0 0; color: var(--home-muted); }
 
 .home-featured-book-cover {
   grid-area: cover;
@@ -48,14 +47,18 @@
   overflow-wrap: anywhere;
 }
 
-.home-featured-book-copy details { margin-top: 14px; }
-.home-featured-book-copy summary {
+.home-featured-book-excerpt p + p { margin-top: .85em; }
+.home-featured-book-preview {
+  display: block;
+  margin-top: 12px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
   color: var(--home-action);
   cursor: pointer;
-  width: fit-content;
+  font: inherit;
   font-weight: 700;
 }
-.home-featured-book-copy details p { margin-top: 8px; }
 .home .home-featured-book-action { margin-top: 20px; border-radius: 8px; }
 
 @media (max-width: 650px) {

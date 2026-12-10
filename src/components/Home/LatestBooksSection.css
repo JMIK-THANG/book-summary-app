@@ -156,13 +156,10 @@
   overflow-wrap: anywhere;
 }
 
-.shelf-book-text h3 {
-  margin: 12px 0 4px;
-  font: 700 clamp(1rem, 1.35vw, 1.22rem)/1.25 Georgia, "Times New Roman", serif;
+.shelf-book-title {
+  margin: 10px 0 0;
+  font: 600 clamp(.875rem, 1.15vw, .9375rem)/1.4 Georgia, "Times New Roman", serif;
 }
-
-.shelf-book-text p { margin: 0 0 4px; line-height: 1.35; }
-.shelf-book-original { font-size: .95rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .latest-book-volume { transition: transform 240ms ease-out; }

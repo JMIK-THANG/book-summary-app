@@ -32,7 +32,6 @@ export function PopularBooksSection({ mostViewedBooks = [] }) {
         <ul id="most-read-track" className="popular-list">
           {mostViewedBooks.map((book) => {
             const falamTitle = getFalamBookTitle(book);
-            const author = book.author?.trim().replace(/^by\s+/i, "");
             const summary = [book.description, book.summary].map((value) => {
               const text = String(value ?? "").trim();
               const repeatedTitle = [falamTitle, book.title?.trim()].find((title) => {
@@ -64,12 +63,8 @@ export function PopularBooksSection({ mostViewedBooks = [] }) {
 
                   <motion.div className="popular-book-copy" variants={splitReveal} custom={0.08}>
                     <h3>{falamTitle || book.title}</h3>
-                    {(falamTitle || author) && (
-                      <p className="popular-book-meta">
-                        {falamTitle && <cite>{book.title}</cite>}
-                        {falamTitle && author && <span className="popular-book-meta-dot" aria-hidden="true">·</span>}
-                        {author && <span>{author}</span>}
-                      </p>
+                    {falamTitle && (
+                      <p className="popular-book-meta"><cite>{book.title}</cite></p>
                     )}
 
                     {excerpt && <p className="popular-book-description">{excerpt}</p>}
