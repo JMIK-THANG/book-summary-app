@@ -465,38 +465,6 @@ Adding a comment requires a login token. Reading comments does not.
 
 ---
 
-# Flow 8: Short Reads
-
-The backend mounts:
-
-```js
-app.use("/short-reads", shortReadRoutes(pool));
-```
-
-The complete endpoints are:
-
-```text
-GET    /short-reads      Get all Short Reads
-POST   /short-reads      Add a Short Read
-PUT    /short-reads/:id  Update a Short Read
-DELETE /short-reads/:id  Delete a Short Read
-```
-
-`useShortReads.js` automatically loads Short Reads with `useEffect`, similar to books:
-
-```text
-Component renders
-→ useEffect calls getShortReads
-→ GET /short-reads
-→ backend route
-→ controller queries short_reads
-→ JSON returns
-→ setShortReads
-→ cards appear on screen
-```
-
----
-
 # How Express combines route paths
 
 Always combine the path in `server.js` with the path in the route file.

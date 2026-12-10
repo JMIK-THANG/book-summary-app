@@ -1,35 +1,14 @@
-import {
-  HeartPulse,
-  GraduationCap,
-  Landmark,
-  Brain,
-  UserRound,
-} from "lucide-react";
+export const normalizeCategory = (value) =>
+  String(value ?? "").trim().toLowerCase().replace(/\s+/g, "-");
 
-export const categories = [
-  {
-    name: "Harhdamnak",
-    value: "harhdamnak",
-    icon: HeartPulse,
-  },
-  {
-    name: "Thiamzirnak",
-    value: "thiamzirnak",
-    icon: GraduationCap,
-  },
-  {
-    name: "Santhuanthu",
-    value: "santhuanthu",
-    icon: Landmark,
-  },
-  {
-    name: "Thinlungthiamnak",
-    value: "thinlungthiamnak",
-    icon: Brain,
-  },
-  {
-    name: "Nunthuanthu",
-    value: "nunthuanthu",
-    icon: UserRound,
-  },
-];
+export function getBookCategories(books) {
+  const categories = new Map();
+
+  for (const book of books) {
+    const name = book.category?.trim();
+    const value = normalizeCategory(name);
+    if (value && !categories.has(value)) categories.set(value, { name, value });
+  }
+
+  return [...categories.values()];
+}

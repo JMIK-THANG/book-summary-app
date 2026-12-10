@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
-import { categories } from "../../data/categories";
+import { getBookCategories, normalizeCategory } from "../../data/categories";
 import { getFalamBookTitle } from "../../data/bookTitles";
 import "./Library.css";
 
@@ -11,7 +11,6 @@ const normalizeText = (value) =>
     .trim()
     .toLowerCase();
 
-const normalizeCategory = (value) => normalizeText(value).replace(/\s+/g, "-");
 
 const formatCategory = (value) =>
   String(value ?? "")
@@ -27,6 +26,7 @@ const Library = ({ books = [], isLoading = false }) => {
   const [currentPage, setCurrentPage] = useState(1);
 
   const selectedCategory = searchParams.get("category") || "";
+  const categories = getBookCategories(books);
 
   const authors = useMemo(() => {
     const availableAuthors = books
@@ -195,28 +195,9 @@ const Library = ({ books = [], isLoading = false }) => {
     >
       <option value="">All categories</option>
 
-      {categories.map((category) => {
-        const categoryTitle =
-          category.title ||
-          category.name ||
-          category.slug ||
-          category.value;
-
-        const categoryValue = normalizeCategory(
-          category.slug ||
-            category.value ||
-            categoryTitle,
-        );
-
-        return (
-          <option
-            key={categoryValue}
-            value={categoryValue}
-          >
-            {categoryTitle}
-          </option>
-        );
-      })}
+      {categories.map(({ name, value }) => (
+        <option key={value} value={value}>{name}</option>
+      ))}
     </select>
   </label>
 </div>

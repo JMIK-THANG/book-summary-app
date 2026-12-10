@@ -1,5 +1,4 @@
 import { BookOpen, Lightbulb, Heart } from "lucide-react";
-import { Link } from "react-router-dom";
 import "./About.css";
 
 const About = () => {
@@ -30,9 +29,8 @@ const About = () => {
               always easy.
             </p>
             <p>
-              1989 brings the central ideas of books into clear summaries and
-              pairs them with Short Reads—brief reflections designed for quiet
-              moments, encouragement, and practical learning.
+              1989 brings the central ideas of books into clear summaries
+              you can read in a few minutes.
             </p>
           </div>
         </div>

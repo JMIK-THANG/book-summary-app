@@ -77,7 +77,6 @@ const Navbar = ({ openLogin, openRegister, currentUser, logout }) => {
         <ul className="nav-primary" id="navigation-menu">
           <li><NavLink to="/" end className={getNavLinkClass} onClick={handleHomeClick}>Home</NavLink></li>
           <li><NavLink to="/library" className={getNavLinkClass}>Library</NavLink></li>
-          <li><NavLink to="/short-reads" className={getNavLinkClass}>Short Reads</NavLink></li>
           <li><NavLink to="/about" className={getNavLinkClass}>About</NavLink></li>
         </ul>
 
@@ -121,7 +120,6 @@ const Navbar = ({ openLogin, openRegister, currentUser, logout }) => {
             <div className="mobile-menu-links">
               <NavLink to="/" end className={getNavLinkClass} onClick={handleHomeClick}>Home</NavLink>
               <NavLink to="/library" className={getNavLinkClass} onClick={closeMenu}>Library</NavLink>
-              <NavLink to="/short-reads" className={getNavLinkClass} onClick={closeMenu}>Short Reads</NavLink>
               <NavLink to="/about" className={getNavLinkClass} onClick={closeMenu}>About</NavLink>
             </div>
           <div className="mobile-account-actions">{accountActions}</div>

@@ -10,6 +10,7 @@ const useBook = () => {
   });
 
   const [isLoading, setIsLoading] = useState(true);
+  const [booksError, setBooksError] = useState("");
 
   const getBooks = async () => {
     try {
@@ -27,9 +28,12 @@ const useBook = () => {
         );
       }
 
+      if (!Array.isArray(bookData.data)) throw new Error("Invalid book catalog response.");
       setBooks(bookData.data);
+      setBooksError("");
     } catch (error) {
       console.error("Get books error:", error.message);
+      setBooksError("The book catalog is temporarily unavailable.");
     } finally {
       setIsLoading(false);
     }
@@ -252,6 +256,7 @@ const useBook = () => {
     deleteBook,
     incrementBookView,
     isLoading,
+    booksError,
   };
 };
 

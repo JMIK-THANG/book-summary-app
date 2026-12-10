@@ -1,0 +1,89 @@
+.home-categories {
+  padding-block: clamp(44px, 7vw, 84px);
+  background: var(--home-editorial-peach);
+}
+
+.category-explore-heading,
+.category-explore-status { text-align: center; }
+
+.category-explore-heading p {
+  margin: 12px 0 0;
+  color: var(--home-muted);
+  line-height: 1.5;
+}
+
+.category-explore-tabs {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin: 20px 0 16px;
+  padding: 5px;
+}
+
+.category-explore-tabs > div {
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  margin-inline: auto;
+}
+
+.category-explore-tabs button {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  background: var(--home-shelf-paper);
+  color: var(--home-ink);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.category-explore-tabs button[aria-pressed="true"] {
+  border-color: var(--home-action);
+  background: var(--home-action);
+  color: var(--home-shelf-paper);
+}
+
+.category-explore-books {
+  --category-visible: 6;
+  --category-gap: clamp(12px, 1.5vw, 20px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--category-visible) - 1) * var(--category-gap)) / var(--category-visible));
+  gap: var(--category-gap);
+  margin: 0;
+  padding: 8px 4px 14px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+}
+
+.category-explore-books li { min-width: 0; scroll-snap-align: start; }
+
+.category-explore-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 14px auto 0;
+  width: fit-content;
+  color: var(--home-action);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.home-categories :is(a, button):focus-visible {
+  outline: 2px solid var(--home-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .category-explore-books { --category-visible: 4; }
+}
+
+@media (max-width: 700px) {
+  .category-explore-books { --category-visible: 2.12; }
+}

@@ -18,7 +18,7 @@
   width: 100%;
   min-height: 100vh;
   margin-left: 0;
-  overflow: hidden;
+  overflow: clip;
   color: var(--home-ink);
   background: var(--home-shelf-paper);
   font-family: Arial, Helvetica, sans-serif;
@@ -135,57 +135,3 @@
   .latest-book-card,
   .popular-book-row { transition: none; }
 }
-
-
-
-
-.home-categories {
-  padding-block: clamp(52px, 7vw, 100px) clamp(88px, 14vw, 160px);
-  background: #efe3d3 url("../../assets/category-reading-room.jpg") 64% bottom / cover no-repeat;
-}
-
-.home-categories .section-container { width: min(960px, 86%); }
-.home-categories .section-heading-row { margin-bottom: clamp(24px, 4vw, 42px); }
-.home-categories-list {
-  display: grid;
-  gap: clamp(8px, 1.25vw, 14px);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.home-categories-list a {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(12px, 3.5vw, 26px);
-  min-height: clamp(48px, 5.5vw, 72px);
-  padding: 9px clamp(14px, 3vw, 30px);
-  border: 1px solid #fff9eed9;
-  border-radius: clamp(10px, 2.5vw, 17px);
-  background-color: #faf0e3b8;
-  color: #29221f;
-  font-size: clamp(1rem, 3.65vw, 1.45rem);
-  font-weight: 600;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  text-decoration: none;
-  transition: background-color 220ms ease;
-}
-
-.home-categories-list a > svg { width: clamp(23px, 5.4vw, 32px); height: auto; }
-.home-category-arrow { display: inline-flex; }
-.home-category-arrow svg { width: clamp(16px, 3.5vw, 22px); height: auto; }
-
-.home-categories-list a:hover,
-.home-categories-list a:focus-visible { background-color: #fff3e5e6; }
-
-
-@media (max-width: 760px) {
-  .home-categories { background-position: 82% bottom; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-categories-list a { transition: none; }
-}
-

@@ -11,6 +11,12 @@
   gap: 16px;
 }
 
+.latest-books-section .section-heading-row .latest-books-subtitle {
+  margin: 8px 0 0;
+  color: var(--home-muted);
+  font: 600 clamp(1.05rem, 2vw, 1.4rem)/1.35 Georgia, "Times New Roman", serif;
+}
+
 .latest-books-controls { display: flex; flex-shrink: 0; gap: 8px; }
 .latest-books-controls button {
   display: grid;
@@ -45,7 +51,7 @@
   padding: 12px 5px 22px;
   list-style: none;
   overflow-x: auto;
-  overscroll-behavior-x: contain;
+  overscroll-behavior: contain auto;
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 5px;
@@ -141,32 +147,30 @@
   .latest-books-section .latest-books-controls { display: none; }
 }
 
-.latest-book-action {
-  position: absolute;
-  inset: 100% 0 auto;
-  line-height: 22px;
-  text-align: center;
-  font-size: .75rem;
-  font-weight: 700;
-  color: #29241f;
-  opacity: 0;
-  pointer-events: none;
+.shelf-book-link {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  color: var(--home-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
-.latest-book-card:focus-visible .latest-book-action { opacity: 1; }
-
-@media (hover: hover) {
-  .latest-book-card:hover .latest-book-action { opacity: 1; }
+.shelf-book-text h3 {
+  margin: 12px 0 4px;
+  font: 700 clamp(1rem, 1.35vw, 1.22rem)/1.25 Georgia, "Times New Roman", serif;
 }
+
+.shelf-book-text p { margin: 0 0 4px; line-height: 1.35; }
+.shelf-book-original { font-size: .95rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .latest-book-volume { transition: transform 240ms ease-out; }
-  .latest-book-action { transition: opacity 180ms ease-out; }
-  .latest-book-card:focus-visible .latest-book-volume { transform: translateY(-7px) perspective(760px) rotateY(9deg); }
+  .shelf-book-link:focus-visible .latest-book-volume { transform: translateY(-7px) perspective(760px) rotateY(9deg); }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .latest-book-card:hover .latest-book-volume { transform: translateY(-7px) perspective(760px) rotateY(9deg); }
+  .shelf-book-link:hover .latest-book-volume { transform: translateY(-7px) perspective(760px) rotateY(9deg); }
 }
 
 @media (min-width: 1200px) {

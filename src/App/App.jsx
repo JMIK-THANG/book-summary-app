@@ -1,11 +1,9 @@
-import { Routes, Route, useMatch } from "react-router-dom";
+import { Routes, Route, Navigate, useMatch } from "react-router-dom";
 import Home from "../pages/Home/Home";
 import Library from "../pages/Library/Library";
 import BookDetails from "../pages/BookDetails/BookDetails";
 import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
-import ShortReads from "../pages/ShortReads/ShortReads";
-import ShortReadDetail from "../pages/ShortReads/ShortReadDetail";
 import About from "../pages/About/About";
 import Navbar from "../components/Navbar/Navbar";
 import Admin from "../pages/Admin/Admin";
@@ -16,7 +14,6 @@ import "./App.css";
 import useBook from "../hooks/useBook";
 import useModal from "../hooks/useModal";
 import useAuthenticate from "../hooks/useAuthenticate";
-import useShortReads from "../hooks/useShortReads";
 
 function App() {
   const isHome = useMatch("/");
@@ -29,15 +26,8 @@ function App() {
     deleteBook,
     incrementBookView,
     isLoading,
+    booksError,
   } = useBook();
-  const {
-    shortReads,
-    shortReadsLoading,
-    shortReadsError,
-    addShortRead,
-    editShortRead,
-    deleteShortRead,
-  } = useShortReads(backendUrl);
   const { isLoginOpen, isRegisterOpen, openLogin, openRegister, closeModals } =
     useModal();
   const { currentUser, setCurrentUser, logout } = useAuthenticate();
@@ -76,10 +66,11 @@ function App() {
           <Home
             books={books}
             booksLoading={isLoading}
+            booksError={booksError}
             navigation={navigation}
-            shortReads={shortReads}
-            shortReadsLoading={shortReadsLoading}
-            shortReadsError={shortReadsError}
+
+
+
           />
         } />
         <Route path="/about" element={<About />} />
@@ -94,26 +85,7 @@ function App() {
             />
           }
         />
-        <Route
-          path="/short-reads"
-          element={
-            <ShortReads
-              shortReads={shortReads}
-              isLoading={shortReadsLoading}
-              error={shortReadsError}
-            />
-          }
-        />
-        <Route
-          path="/short-reads/:id"
-          element={
-            <ShortReadDetail
-              shortReads={shortReads}
-              isLoading={shortReadsLoading}
-              error={shortReadsError}
-            />
-          }
-        />
+        <Route path="/short-reads/*" element={<Navigate to="/library" replace />} />
         <Route
           path="/library/:id"
           element={
@@ -146,10 +118,10 @@ function App() {
                 deleteBook={deleteBook}
                 editBook={editBook}
                 isLoading={isLoading}
-                shortReads={shortReads}
-                addShortRead={addShortRead}
-                editShortRead={editShortRead}
-                deleteShortRead={deleteShortRead}
+
+
+
+
               />
             ) : (
               <h1>Access Denied</h1>

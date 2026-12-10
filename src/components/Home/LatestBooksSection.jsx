@@ -1,33 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { editorialEntrance } from "./editorialMotion";
 import { Link } from "react-router-dom";
-import { getCoverColor } from "./coverColor";
+import { ShelfBookCover } from "./ShelfBookCover";
+import { ShelfBookText } from "./ShelfBookText";
 import "./LatestBooksSection.css";
 
 function ShelfBook({ book, index, reducedMotion }) {
-  const [coverColor, setCoverColor] = useState(null);
-  useEffect(() => {
-    if (!book.image) return;
-    let current = true;
-    getCoverColor(book.image).then((color) => {
-      if (current) setCoverColor(color);
-    });
-    return () => { current = false; };
-  }, [book.image]);
-
   return (
     <motion.li className="latest-book-slot" {...editorialEntrance(reducedMotion, index * 0.04)}>
-      <Link to={`/books/${book.id}`} className="latest-book-card" aria-label={book.title || "View book details"}
-        style={{ "--book-color": coverColor ?? undefined }}
-      >
-        <div className="latest-book-volume" aria-hidden="true">
-          <div className="latest-book-cover">
-            {book.image ? <img src={book.image} alt="" loading="lazy" /> : <BookOpen size={38} />}
-          </div>
-        </div>
-        <span className="latest-book-action" aria-hidden="true">Read summary</span>
+      <Link to={`/books/${book.id}`} className="shelf-book-link">
+        <div className="latest-book-card"><ShelfBookCover image={book.image} /></div>
+        <ShelfBookText book={book} />
       </Link>
     </motion.li>
   );
@@ -72,7 +57,10 @@ export const LatestBooksSection = ({ latestBooks }) => {
     <section className="latest-books-section" aria-labelledby="latest-books-title">
       <div className="section-container">
         <div className="section-heading-row">
-          <h2 id="latest-books-title" className="home-section-title">Freshly <span>Summarized</span></h2>
+          <div>
+            <h2 id="latest-books-title" className="home-section-title">Freshly <span>Summarized</span></h2>
+            <p className="latest-books-subtitle">Cabu summarize thar pawl an si</p>
+          </div>
           {(!edges.start || !edges.end) && (
             <div className="latest-books-controls">
               <button type="button" aria-label="Previous book" aria-controls="latest-books-shelf"
@@ -87,7 +75,7 @@ export const LatestBooksSection = ({ latestBooks }) => {
           )}
         </div>
 
-        <ul className="latest-books-grid" id="latest-books-shelf" ref={shelfRef} data-lenis-prevent>
+        <ul className="latest-books-grid" id="latest-books-shelf" ref={shelfRef}>
           {latestBooks.map((book, index) => (
             <ShelfBook key={book.id + ":" + book.image} book={book} index={index} reducedMotion={reducedMotion} />
           ))}

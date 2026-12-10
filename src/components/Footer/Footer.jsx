@@ -30,7 +30,6 @@ const Footer = ({ booksLoading }) => {
             <h2 id="footer-explore-title">Explore</h2>
             <NavLink to="/" end onClick={scrollHomeToTop}>Home</NavLink>
             <NavLink to="/library">Library</NavLink>
-            <NavLink to="/short-reads">Short Reads</NavLink>
             <NavLink to="/about">About</NavLink>
           </nav>
           <section className="footer-newsletter" aria-labelledby="footer-newsletter-title">
