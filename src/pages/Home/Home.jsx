@@ -19,8 +19,11 @@ const Home = ({ books = [], booksLoading, booksError, navigation }) => {
             <span className="home-reading-benefits-mark" aria-hidden="true">“</span>
             <h2 id="home-reading-benefits-title">Cabu summary siar ih hlawknak</h2>
           </header>
+          <p className="home-reading-benefits-lead">
+            Cabu summary siar dingah <em>minute malte</em> lawng na tul. Cu sungah cabu ih thu thupi bik pawl kha na theifiang thei ih, na nun thawn a peh awmi ruahdan thar na hmu thei.
+          </p>
           <p>
-            Cabu summary siar dingah <em>minute malte</em> lawng na tul. Cu sungah cabu ih thu thupi bik pawl kha na theifiang thei ih, na nun thawn a peh awmi ruahdan thar na hmu thei. Na siarmi lak ihsin thu pakhat hril in na nitin nun ah hmang hnik aw. Na hnatuan ah siseh, mi dang thawn na pehtlaih awknak ah siseh, minute malte na pekmi cun na nitin nun ah <strong>hlawknak tampi</strong> a lo pe ding a si.
+            Na siarmi lak ihsin thu pakhat hril in na nitin nun ah hmang hnik aw. Na hnatuan ah siseh, mi dang thawn na pehtlaih awknak ah siseh, minute malte na pekmi cun na nitin nun ah <strong>hlawknak tampi</strong> a lo pe ding a si.
           </p>
         </div>
       </section>
