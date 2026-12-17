@@ -206,32 +206,33 @@ const Library = ({ books = [], isLoading = false }) => {
       {paginatedBooks.length > 0 ? (
         <>
           <section className="book-list">
-            {paginatedBooks.map((book) => (
-              <Link
-                key={book.id}
-                to={`/books/${book.id}`}
-                state={{
-                  from: currentLibraryLocation,
-                }}
-                className="book-card"
-              >
-                {book.image ? (
-                  <img
-                    src={book.image}
-                    alt=""
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="book-image-placeholder">No cover</div>
-                )}
+            {paginatedBooks.map((book) => {
+              const falamTitle = getFalamBookTitle(book);
 
-                <div className="book-info">
-                  <h2>{book.title}</h2>
+              return (
+                <Link
+                  key={book.id}
+                  to={`/books/${book.id}`}
+                  state={{
+                    from: currentLibraryLocation,
+                  }}
+                  className="book-card"
+                  aria-label={falamTitle ? undefined : book.title}
+                >
+                  {book.image ? (
+                    <img
+                      src={book.image}
+                      alt=""
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="book-image-placeholder">No cover</div>
+                  )}
 
-                  <p>{book.author || "Unknown author"}</p>
-                </div>
-              </Link>
-            ))}
+                  {falamTitle && <h2 className="book-card-title" lang="cfm">{falamTitle}</h2>}
+                </Link>
+              );
+            })}
           </section>
 
           {totalPages > 1 && (
