@@ -218,7 +218,7 @@ const Library = ({ books = [], isLoading = false }) => {
                 {book.image ? (
                   <img
                     src={book.image}
-                    alt={`Cover of ${book.title}`}
+                    alt=""
                     loading="lazy"
                   />
                 ) : (
@@ -228,14 +228,7 @@ const Library = ({ books = [], isLoading = false }) => {
                 <div className="book-info">
                   <h2>{book.title}</h2>
 
-                  <h4>{book.author || "Unknown author"}</h4>
-
-                  <p>{book.summary || "No summary is currently available."}</p>
-
-                  <div className="read-more">
-                    <span>Read Summary</span>
-                    <span className="arrow">→</span>
-                  </div>
+                  <p>{book.author || "Unknown author"}</p>
                 </div>
               </Link>
             ))}
