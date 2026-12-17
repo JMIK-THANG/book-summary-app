@@ -170,6 +170,12 @@ const BookDetails = ({
   }
 
   const falamTitle = getFalamBookTitle(book);
+  const summary = book.summary?.trim();
+  const [openingLine, ...remainingLines] = (summary || "").split(/\r?\n/);
+  const repeatsTitle = [falamTitle, book.title].some((title) =>
+    title && title.trim().toLowerCase() === openingLine.trim().toLowerCase()
+  );
+  const summaryText = repeatsTitle ? remainingLines.join("\n").trimStart() : summary;
 
   return (
     <main className="book-details-page book-reading-page">
@@ -186,20 +192,21 @@ const BookDetails = ({
             </p>
 
             <h1>{falamTitle || book.title}</h1>
-            {falamTitle && <p>Original title: <cite>{book.title}</cite></p>}
-
-            <p className="book-author">By {book.author || "Unknown author"}</p>
+            <p className="book-author">
+              {falamTitle && <><cite>{book.title}</cite><span aria-hidden="true"> · </span></>}
+              {book.author || "Unknown author"}
+            </p>
             {book.summarizer && <p>Summarized by {book.summarizer}</p>}
+          </div>
 
-            <div className="book-meta">
-              <span><Eye size={17} aria-hidden="true" /> {Number(book.views ?? 0)} views</span>
+          <div className="book-meta">
+            <span><Eye size={17} aria-hidden="true" /> {Number(book.views ?? 0)} views</span>
 
-              <span>
-                <MessageCircle size={17} aria-hidden="true" />
-                {comments.length}{" "}
-                {comments.length === 1 ? "comment" : "comments"}
-              </span>
-            </div>
+            <span>
+              <MessageCircle size={17} aria-hidden="true" />
+              {comments.length}{" "}
+              {comments.length === 1 ? "comment" : "comments"}
+            </span>
           </div>
 
           <div className="book-cover-container">
@@ -221,7 +228,7 @@ const BookDetails = ({
             <span>Book Summary</span>
           </h2>
           <div className="book-summary-paper">
-            <p>{book.summary || "No summary is currently available."}</p>
+            <p>{summaryText || "No summary is currently available."}</p>
           </div>
         </section>
 

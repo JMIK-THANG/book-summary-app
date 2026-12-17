@@ -453,8 +453,7 @@
   display: grid;
   justify-items: start;
   gap: 10px;
-  padding: 0 0 12px;
-  border-bottom: 1px solid var(--reading-line);
+  padding: 0;
 }
 .book-reading-page .book-hero-content > * { order: 0; }
 .book-reading-page .book-hero-content > h1 {
@@ -477,7 +476,13 @@
   color: var(--reading-ink);
   letter-spacing: normal;
 }
-.book-reading-page .book-meta { margin-top: 3px; color: var(--reading-ink); font-weight: 400; }
+.book-reading-page .book-meta {
+  margin-top: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--reading-line);
+  color: var(--reading-ink);
+  font-weight: 400;
+}
 .book-reading-page .book-meta span { display: inline-flex; align-items: center; gap: 5px; }
 .book-reading-page .book-meta span + span { padding-left: 10px; border-left: 1px solid var(--reading-line); }
 .book-reading-page .book-cover-container { width: 100%; margin: clamp(14px, 3vw, 24px) 0 0; }
@@ -508,3 +513,32 @@
   white-space: pre-wrap;
 }
 .book-reading-page .book-comments { max-width: 70ch; border-top-color: var(--reading-line); }
+
+@media (max-width: 767px) {
+  .book-details-page.book-reading-page {
+    --reading-ink: #29241f;
+    --reading-plum: #88412d;
+    background: #f7f2e9;
+  }
+
+  .book-reading-page .book-details-container { padding-inline: clamp(18px, 5vw, 24px); }
+  .book-reading-page .book-hero { display: flex; flex-direction: column; }
+  .book-reading-page .book-hero-content { gap: 8px; }
+  .book-reading-page .book-hero-content > h1 {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+    overflow-wrap: anywhere;
+  }
+  .book-reading-page .book-label { border-radius: 5px; background: #f1dfd0; }
+  .book-reading-page .book-author { color: #625950; }
+  .book-reading-page .book-cover-container {
+    order: 1;
+    width: min(100%, 170px);
+    margin: 18px auto 0;
+  }
+  .book-reading-page .book-cover-background { aspect-ratio: auto; background: transparent; }
+  .book-reading-page .book-cover-background img { height: auto; max-height: 240px; object-fit: contain; }
+  .book-reading-page .book-meta { order: 2; justify-content: center; color: #625950; }
+  .book-reading-page .book-summary h2 svg { display: none; }
+  .book-reading-page .book-summary h2 span { padding: 0; border: 0; }
+  .book-reading-page .book-summary p { line-height: 1.6; overflow-wrap: anywhere; }
+}
