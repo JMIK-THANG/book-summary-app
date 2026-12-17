@@ -69,9 +69,6 @@ export function PopularBooksSection({ mostViewedBooks = [] }) {
 
                     {excerpt && <p className="popular-book-description">{excerpt}</p>}
 
-                    <span className="popular-book-action">
-                      Read summary →
-                    </span>
                   </motion.div>
                 </Link>
               </motion.li>
