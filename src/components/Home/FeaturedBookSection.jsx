@@ -26,12 +26,15 @@ export function FeaturedBookSection({ books }) {
   const paragraphs = excerpt.split(/\n\s*\n/);
 
   return (
-    <section className="home-featured-book" aria-labelledby="home-featured-book-title">
+    <section className="home-featured-book" aria-labelledby="home-featured-section-title">
       <div className="section-container">
-        <p className="home-featured-book-label">Cabu pakhat in thawk aw</p>
+        <header className="home-featured-book-intro">
+          <h2 id="home-featured-section-title">Start with One Book</h2>
+          <p lang="cfm">Cabu pakhat in thawk aw</p>
+        </header>
         <div className="home-featured-book-grid">
           <header className="home-featured-book-heading">
-            <h2 id="home-featured-book-title" className="home-section-title">{falamTitle || book.title}</h2>
+            <h3 className="home-section-title">{falamTitle || book.title}</h3>
           </header>
           <div className="home-featured-book-cover" aria-hidden="true">
             {book.image ? <img src={book.image} alt="" loading="lazy" /> : <BookOpen size={48} />}

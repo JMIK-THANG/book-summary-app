@@ -20,7 +20,10 @@ export const HeroSection = ({ navigation }) => {
         </div>
         <motion.div className="hero-content" style={{ "--hero-caption-opacity": captionOpacity }}>
           <h1 id="home-hero-title">Explore Book Summaries</h1>
-          <p>Read the key ideas from books worth knowing, in just a few minutes.</p>
+          <p className="hero-subtitle">
+            <span lang="en">Read the key ideas from books worth knowing, in just a few minutes.</span>
+            <span lang="cfm">Cabu tha pawl ih a thupi bik mi pawl kha minit malte sungah na siar thei.</span>
+          </p>
 
           <Link to="/library" className="primary-button hero-explore">Explore Books <span aria-hidden="true">→</span></Link>
         </motion.div>
