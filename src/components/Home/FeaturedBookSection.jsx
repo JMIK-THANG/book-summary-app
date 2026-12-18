@@ -40,27 +40,30 @@ export function FeaturedBookSection({ books }) {
             {book.image ? <img src={book.image} alt="" loading="lazy" /> : <BookOpen size={48} />}
           </div>
           <div className="home-featured-book-copy">
-            <div id="home-featured-book-excerpt" className="home-featured-book-excerpt">
+            <div id="home-featured-book-excerpt" className="home-featured-book-excerpt" data-expanded={expanded}>
               {excerpt && paragraphs.map((paragraph, index) => (
                 <p key={index}>
                   {paragraph}{cut !== undefined && index === paragraphs.length - 1 && "…"}
                 </p>
               ))}
             </div>
-            {words.length > 38 && (
-              <button
-                type="button"
-                className="home-featured-book-preview"
-                aria-expanded={expanded}
-                aria-controls="home-featured-book-excerpt"
-                onClick={() => setPreviewBookId(expanded ? null : book.id)}
-              >
-                {expanded ? "Hide preview" : "Preview"}
-              </button>
-            )}
-            <Link to={`/books/${book.id}`} className="primary-button home-featured-book-action">
-              Full summary <ArrowRight size={18} aria-hidden="true" />
-            </Link>
+            <div className="home-featured-book-actions">
+              {excerpt && (
+                <button
+                  type="button"
+                  className="home-featured-book-preview"
+                  data-short={words.length <= 38}
+                  aria-expanded={expanded}
+                  aria-controls="home-featured-book-excerpt"
+                  onClick={() => setPreviewBookId(expanded ? null : book.id)}
+                >
+                  {expanded ? "Hide preview" : "Preview"}
+                </button>
+              )}
+              <Link to={`/books/${book.id}`} className="primary-button home-featured-book-action">
+                Full summary <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>
