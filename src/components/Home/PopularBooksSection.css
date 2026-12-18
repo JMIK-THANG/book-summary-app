@@ -161,20 +161,35 @@
   }
 
   .popular-book-row {
+    --popular-cover-width: clamp(96px, 32vw, 200px);
+    grid-template-columns: var(--popular-cover-width) minmax(0, 1fr);
     min-height: 0;
-    gap: clamp(10px, 3vw, 22px);
-    padding-block: 20px;
+    gap: clamp(16px, 4vw, 28px);
+    padding-block: 22px;
+  }
+
+  .popular-list li:nth-child(even) .popular-book-row {
+    grid-template-columns: minmax(0, 1fr) var(--popular-cover-width);
   }
 
   .popular-book-image {
-    height: clamp(132px, 47vw, 290px);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    padding-bottom: 0;
   }
+
+  .popular-book-image::before { display: none; }
 
   .popular-book-copy {
     padding-inline: 0;
   }
 
   .popular-book-copy h3 { font-size: clamp(1rem, 4.5vw, 1.375rem); }
-  .popular-book-meta { margin-top: 4px; font-size: .75rem; }
-  .popular-book-description { margin-top: 7px; font-size: .8125rem; line-height: 1.45; }
+  .popular-book-meta { display: none; }
+  .popular-book-description {
+    margin-top: 8px;
+    font-size: .8125rem;
+    line-height: 1.45;
+    -webkit-line-clamp: 2;
+  }
 }
